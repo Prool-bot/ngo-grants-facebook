@@ -1,0 +1,38 @@
+name: NGO Grants — internal funding archive search
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/internal-funding-search.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read archive and report funding candidates without changing files
+        run: |
+          python - <<'PY'
+          import re,json
+          from pathlib import Path
+          terms=r'(?i)науманн|naumann|emergent ventures|talents for ukraine|mozilla fellowship|pollination project|european endowment|європейський фонд.*демократ|national endowment|cisco|платформи співпраці|visegrad\+|вішеград|вишеград|civic tech|civictech|tech for good|ai for good|digital democracy|цифров[а-яіїє]+ (інноваці|трансформаці|рішенн|інструмент)|цифровізаці|innovation factory|awesome foundation|rod denberry|roddenberry|social innovation|соціальн[а-яіїє]+ інноваці|internet freedom|open technology fund|agency fund|responsibility award|премі[яї] відповідальност|cities deliver|genai for good'
+          count=0;hits=[]
+          for f in sorted(Path('archive/telegram/months').glob('*.md')):
+              blocks=re.split(r'(?=^## Допис \d+)',f.read_text(encoding='utf-8'),flags=re.M)
+              for b in blocks:
+                  if not b.startswith('## Допис'):continue
+                  count+=1
+                  if not re.search(terms,b):continue
+                  lines=b.splitlines()
+                  # Recent posts or evergreen named programs; avoid indiscriminate thematic matches.
+                  if f.stem<'2026-10' and not re.search(r'(?i)emergent ventures|talents for ukraine|mozilla fellowship|pollination project|european endowment|cisco|national endowment|awesome foundation|agency fund|roddenberry|open technology fund',b):continue
+                  head=' '.join(x.strip() for x in lines[1:8] if x.strip())[:260]
+                  deadlines=[x.strip()[:170] for x in lines if re.search(r'(?i)дедлайн|постійний прийом|rolling|термін подання|кінцевий термін',x)][:2]
+                  urls=re.findall(r'https?://[^\s<>)]+',b)
+                  hits.append((lines[0],head,deadlines,list(dict.fromkeys(urls))[:3]))
+          print('ARCHIVE_COUNT='+str(count)+' MATCHES='+str(len(hits)))
+          for h in hits[-125:]:print('FUNDING_HIT='+json.dumps(h,ensure_ascii=False))
+          PY
