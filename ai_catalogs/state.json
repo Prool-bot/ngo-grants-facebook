@@ -19,6 +19,23 @@
         "applicant_role": "lead",
         "funding_format": "any"
       }
+    },
+    {
+      "id": 2473512557312894,
+      "topic": "Проведення таборів та заходів; для некомерційних організацій; сфери: Освіта та наука, Робота з дітьми та молоддю; у Одеській області",
+      "requested_at": "2026-11-30T17:23:37.395Z",
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "education"
+        ],
+        "custom_sector": "Робота з дітьми та молоддю",
+        "geo": "region",
+        "region": "odesa",
+        "detail": "Проведення таборів та заходів",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      }
     }
   ],
   "published": [
@@ -1923,6 +1940,7 @@
     2348844429150867,
     2380048343028433,
     2433977516218212,
+    2473512557312894,
     2497259707351563,
     2504323132886705,
     2524199553564298
@@ -3572,6 +3590,142 @@
         }
       },
       "navigation_status": "linked"
+    },
+    "2331338033558852": {
+      "fingerprint": "1d7374c042673941b876f4de2a7200317c31f743bbf3d1a7255e21074fd5976f",
+      "documents": [
+        {
+          "tier": "conditional",
+          "path": "ai_catalogs/pdfs/ngo_grants_v59_order_2331338033558852_conditional.pdf",
+          "caption": "📚 УМОВНІ МОЖЛИВОСТІ — ПОТРІБНА ПЕРЕВІРКА: фіз особа\n\n🤖 Добірку підготовлено з дописів @ngo_grants.\n📌 Запит: фіз особа\n👥 Заявник: Комерційна організація / ФОП\n🌍 Географія: Без географічних обмежень\n📄 Можливостей: 1 (прямі: 0; умовні: 1).\n🔗 У PDF — посилання на оригінальні дописи.\n⚠️ Умовна відповідність не гарантує права подання. Перевіряйте актуальні правила й дедлайни.\n\n🤖 Знайти гранти: https://t.me/ngogratsAI_bot?startapp=ngo_grants\n\n❤️ Якщо наші матеріали корисні для вас, підтримайте розвиток NGO Grants.\nhttps://donatello.to/NGO_Grants",
+          "status": "sending",
+          "message_id": null,
+          "started_at": "2026-11-30T17:31:10.642949+00:00"
+        }
+      ],
+      "metadata": {
+        "title": "фіз особа",
+        "query": "фіз особа; для комерційних організацій; сфери: Культура та мистецтво, музика",
+        "facets": {
+          "audience": "commercial",
+          "sectors": [
+            "culture"
+          ],
+          "custom_sector": "музика",
+          "geo": "all",
+          "region": "",
+          "detail": "фіз особа",
+          "applicant_role": "lead",
+          "funding_format": "any"
+        },
+        "quality_diagnostics": {
+          "prefilter": {
+            "examined": 3347,
+            "applicant_or_guard": 2473,
+            "sector": 638,
+            "applicant_evidence_missing": 141,
+            "expired_or_unknown_deadline": 72,
+            "empty_text": 8,
+            "semantic_topic": 10,
+            "not_yet_open": 3,
+            "before_deduplication": 2,
+            "duplicate_programmes": 0,
+            "after_prefilter": 2
+          },
+          "initial_candidates": 2,
+          "ai_reviewed": 2,
+          "ai_selected": 1,
+          "post_review_valid": 1,
+          "discarded_after_review": 0,
+          "final_direct": 0,
+          "final_conditional": 1
+        },
+        "post_ids": [
+          3484
+        ],
+        "valid_until": "2027-04-22",
+        "pdf_sha256": {
+          "conditional": "9cd6ed4d463bba71e9e637c04cf53ffcd557159aa5c4077b7a5138ce13dda00b"
+        },
+        "deadlines_by_tier": {
+          "conditional": [
+            "2027-04-22"
+          ]
+        }
+      }
     }
+  },
+  "ai_review": {
+    "request_id": 2331338033558852,
+    "title": "фіз особа",
+    "keywords": {
+      "title": "фіз особа",
+      "subject": "фіз особа",
+      "source_query": "фіз особа",
+      "activity": "фіз особа",
+      "applicant": "Комерційна організація / ФОП",
+      "requirements": [
+        "Тип заявника (обов’язково): Комерційна організація / ФОП",
+        "Сфери (будь-яка обрана): культура та мистецтво, музика",
+        "Географія (обов’язково): усі регіони"
+      ],
+      "query_anchors": [
+        "фіз"
+      ],
+      "semantic_terms": [],
+      "topic_groups": [
+        [
+          "фіз"
+        ]
+      ],
+      "topic_synonyms": [],
+      "region_root": "",
+      "audience": "any",
+      "regional_focus": false,
+      "applicant_required": false,
+      "applicant_only": false,
+      "applicant_phrases": [],
+      "version": 14,
+      "facets": {
+        "audience": "commercial",
+        "sectors": [
+          "culture"
+        ],
+        "custom_sector": "музика",
+        "geo": "all",
+        "region": "",
+        "detail": "фіз особа",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      },
+      "clarification_questions": [],
+      "film_second_pass": false,
+      "universal_second_pass": false
+    },
+    "candidate_ids": [
+      3131,
+      3484
+    ],
+    "offset": 2,
+    "selected_ids": [
+      3484
+    ],
+    "selected_levels": {
+      "3484": "conditional"
+    },
+    "quality_prefilter": {
+      "examined": 3347,
+      "applicant_or_guard": 2473,
+      "sector": 638,
+      "applicant_evidence_missing": 141,
+      "expired_or_unknown_deadline": 72,
+      "empty_text": 8,
+      "semantic_topic": 10,
+      "not_yet_open": 3,
+      "before_deduplication": 2,
+      "duplicate_programmes": 0,
+      "after_prefilter": 2
+    },
+    "ai_reviewed": 2
   }
 }
