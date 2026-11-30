@@ -2,25 +2,7 @@
   "schema_version": 1,
   "last_update_id": 272838698,
   "users_days": {},
-  "queue": [
-    {
-      "id": 2473512557312894,
-      "topic": "Проведення таборів та заходів; для некомерційних організацій; сфери: Освіта та наука, Робота з дітьми та молоддю; у Одеській області",
-      "requested_at": "2026-11-30T17:23:37.395Z",
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "education"
-        ],
-        "custom_sector": "Робота з дітьми та молоддю",
-        "geo": "region",
-        "region": "odesa",
-        "detail": "Проведення таборів та заходів",
-        "applicant_role": "lead",
-        "funding_format": "any"
-      }
-    }
-  ],
+  "queue": [],
   "published": [
     {
       "id": 272838672,
@@ -2282,6 +2264,51 @@
       },
       "published_on": "2026-11-30",
       "channel_url": "https://t.me/ngo_grants/4287"
+    },
+    {
+      "id": 2473512557312894,
+      "topic": "Проведення таборів та заходів; для некомерційних організацій; сфери: Освіта та наука, Робота з дітьми та молоддю; у Одеській області",
+      "reason": "none_verified",
+      "engine_version": 14,
+      "checked_on": "2026-12-01",
+      "status": "published",
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "education"
+        ],
+        "custom_sector": "Робота з дітьми та молоддю",
+        "geo": "region",
+        "region": "odesa",
+        "detail": "Проведення таборів та заходів",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      },
+      "quality_diagnostics": {
+        "prefilter": {
+          "examined": 3347,
+          "applicant_or_guard": 318,
+          "geography": 2785,
+          "sector": 163,
+          "expired_or_unknown_deadline": 57,
+          "empty_text": 8,
+          "not_yet_open": 3,
+          "applicant_evidence_missing": 8,
+          "semantic_topic": 2,
+          "before_deduplication": 3,
+          "duplicate_programmes": 0,
+          "after_prefilter": 3
+        },
+        "initial_candidates": 3,
+        "ai_reviewed": 3,
+        "ai_selected": 0,
+        "post_review_valid": 0,
+        "discarded_after_review": 0,
+        "final_direct": 0,
+        "final_conditional": 0
+      },
+      "published_on": "2026-12-01",
+      "channel_url": "https://t.me/ngo_grants/4291"
     }
   ],
   "v59_deliveries": {
