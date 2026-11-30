@@ -32,9 +32,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
+from catalog_universal_second_pass import broader_funded_activity_evidence
 from catalog_film_second_pass import broader_film_funding_evidence
 from catalog_grant_only_gate import grant_only_eligible
-from catalog_guard_v57 import quality_status, clarification_questions
+from catalog_guard_v57 import quality_status, clarification_questions, applicant_evidence
 from catalog_precision_guard import same_grant_round, supports_explicit_open_applicants
 from catalog_quality_v60 import (
     effective_entry_deadline, first_mandatory_stage_deadline,
@@ -138,7 +139,7 @@ MIN_GAP_HOURS = 2
 # Review every candidate over successive scheduled runs to preserve free AI credits.
 AI_REVIEW_BATCH_SIZE = 12
 AI_REVIEW_BATCHES_PER_RUN = 3
-SEARCH_ENGINE_VERSION = 13  # Per-request quality telemetry and broad-service conditional review
+SEARCH_ENGINE_VERSION = 14  # Per-request quality telemetry and broad-service conditional review
 # Public status messages are independent of the 3-PDF/day quota.
 MAX_NO_RESULTS_PER_DAY = 3
 NO_RESULTS_REPEAT_DAYS = 7
@@ -2290,7 +2291,8 @@ def rank_posts(rows: list[dict], query: str, keywords: list[str] | dict,
                now: date | None = None, facets: dict | None = None,
                as_of_dt: datetime | None = None,
                diagnostics: dict | None = None,
-               film_second_pass: bool = False) -> list[dict]:
+               film_second_pass: bool = False,
+               universal_second_pass: bool = False) -> list[dict]:
     """Two-stage retrieval: explicit-topic evidence first, applicant tier later.
 
 
@@ -2324,7 +2326,11 @@ def rank_posts(rows: list[dict], query: str, keywords: list[str] | dict,
         film_broader = bool(
             film_second_pass and (film_request(narrow) or documentary_request(narrow))
             and broader_film_funding_evidence(content))
-        if narrow and not strict_topic_match(narrow, content) and not film_broader:
+        universal_broader = bool(
+            universal_second_pass and
+            broader_funded_activity_evidence(content, narrow))
+        if (narrow and not strict_topic_match(narrow, content)
+                and not film_broader and not universal_broader):
             qa['strict_topic'] += 1
             continue
         # For film searches by an NGO, reject individual-only and company-only
@@ -2351,7 +2357,10 @@ def rank_posts(rows: list[dict], query: str, keywords: list[str] | dict,
             # Hard evidence gates apply to EVERY structured query, including
             # requests with detailed text and permissive AI synonyms.
             if quality_status(content, facets) == 'reject':
-                qa['applicant_or_guard'] += 1
+                if not applicant_evidence(content):
+                    qa['applicant_evidence_missing'] += 1
+                else:
+                    qa['applicant_or_guard'] += 1
                 continue
             if not _menu_sector_eligible(content, facets) and not relaxed:
                 qa['sector'] += 1
@@ -2418,10 +2427,10 @@ def rank_posts(rows: list[dict], query: str, keywords: list[str] | dict,
             if relaxed:
                 match = True
                 score = max(score, bonus)
-            if film_broader:
-                # Bounded second pass: positive audiovisual project funding
-                # may be contextually relevant even without the narrow genre.
-                match, score = True, max(score, 6)
+            if film_broader or universal_broader:
+                # Candidate-only: direct eligibility, exact purpose and
+                # official source still require verification.
+                match, score = True, max(score, 5)
             if not match:
                 qa['semantic_topic'] += 1
                 continue
@@ -2455,6 +2464,12 @@ def rank_posts(rows: list[dict], query: str, keywords: list[str] | dict,
         item = dict(row)
         item['_score'] = score
         item['_film_second_pass'] = film_broader
+        item['_universal_second_pass'] = universal_broader
+        if universal_broader:
+            item['_conditional_reason'] = (
+                'Ширша програма фінансування суміжної діяльності: '
+                'допустимість конкретного проєкту потрібно підтвердити '
+                'за офіційними умовами.')
         if film_broader:
             item['_conditional_reason'] = (
                 'Ширша аудіовізуальна програма: фінансування саме '
@@ -2791,6 +2806,10 @@ def ai_classify(query: str, ranked: list[dict]) -> dict[int, str]:
         'Для складного запиту розділяй фінансовану ДІЯЛЬНІСТЬ і ЦІЛЬОВУ ГРУПУ. '
         'Наприклад, "психосоціальна підтримка ветеранів" — це ОДИН вид '
         'допомоги конкретним людям, а не "ветерани АБО психологія". '
+        'Для broader_funded_activity_second_pass=true допускай лише CONDITIONAL, '
+        'коли у джерелі фінансується суміжна ДІЯЛЬНІСТЬ, а не лише загальна '
+        'назва сектора, географія, заявник чи тематичне слово. Якщо немає '
+        'підстав вважати вузьку діяльність можливою — REJECT. '
         'Для broader_audiovisual_second_pass=true допускай лише CONDITIONAL, '
         'і тільки якщо фінансується аудіовізуальна діяльність, географія та '
         'тип заявника справді підходять; не домислюй фінансування жанру. '
@@ -2850,6 +2869,7 @@ def ai_classify(query: str, ranked: list[dict]) -> dict[int, str]:
                     row.get('text') or '', _intent_concepts(query)[0])[:350],
                 'activity_with_broader_population': bool(row.get('_relaxed_subject')),
                 'broader_audiovisual_second_pass': bool(row.get('_film_second_pass')),
+                'broader_funded_activity_second_pass': bool(row.get('_universal_second_pass')),
                 'deadline': row.get('_deadline') or 'постійно',
                 'deadline_note': row.get('_deadline_note') or '',
             })
@@ -2883,7 +2903,10 @@ def ai_classify(query: str, ranked: list[dict]) -> dict[int, str]:
                 specific = facets.get('detail') or facets.get('custom_sector') or '' if facets else query
                 if (not strict_topic_match(specific, row.get('text') or '')
                         and not (row.get('_film_second_pass')
-                                 and broader_film_funding_evidence(row.get('text') or ''))):
+                                 and broader_film_funding_evidence(row.get('text') or ''))
+                        and not (row.get('_universal_second_pass')
+                                 and broader_funded_activity_evidence(
+                                     row.get('text') or '', specific))):
                     continue
                 if (facets and facets.get("audience") == "nonprofit"
                         and film_request(specific) and
@@ -2901,6 +2924,7 @@ def ai_classify(query: str, ranked: list[dict]) -> dict[int, str]:
                 target_explicit = (not beneficiaries or all(
                     _concept_hit(positive, SEARCH_CONCEPTS[k]) for k in beneficiaries))
                 if level == 'direct' and (row.get('_film_second_pass')
+                                          or row.get('_universal_second_pass')
                                           or guard == 'conditional' or
                                           not row.get('_applicant_direct_evidence', True)
                                           or row.get('_broad_service_scope')
@@ -4718,6 +4742,19 @@ def make_one_catalog(state: dict, rows: list[dict], *, dry_run=False) -> bool:
             prefilter_qa['second_pass'] = fallback_qa
             prefilter_qa['second_pass_candidates'] = len(ranked)
         if not ranked:
+            # Universal candidate recall for narrow funded activities:
+            # no need to broaden applicant rights, dates, geography, funding
+            # format, or unrelated subjects to produce a second pass.
+            narrow = (facets.get('detail') or facets.get('custom_sector') or ''
+                      if facets else query)
+            if narrow:
+                broad_qa = {}
+                ranked = rank_posts(
+                    rows, query, keywords, facets=facets, as_of_dt=now,
+                    diagnostics=broad_qa, universal_second_pass=True)
+                prefilter_qa['universal_second_pass'] = broad_qa
+                prefilter_qa['universal_second_pass_candidates'] = len(ranked)
+        if not ranked:
             outcome = mark_no_results(state, entry, 'no_candidate')
             outcome["quality_diagnostics"] = {"prefilter": prefilter_qa,
                                               "ai_reviewed": 0, "ai_selected": 0,
@@ -4729,6 +4766,8 @@ def make_one_catalog(state: dict, rows: list[dict], *, dry_run=False) -> bool:
             return True
         keywords['film_second_pass'] = bool(
             prefilter_qa.get('second_pass_candidates', 0))
+        keywords['universal_second_pass'] = bool(
+            prefilter_qa.get('universal_second_pass_candidates', 0))
         keywords['version'] = SEARCH_ENGINE_VERSION
         review = {
             "request_id": entry["id"],
@@ -4748,9 +4787,11 @@ def make_one_catalog(state: dict, rows: list[dict], *, dry_run=False) -> bool:
         title = review["title"]
         keywords = review["keywords"]
         # Validate the ranking again: expired/deleted posts cannot be published.
-        if keywords.get('film_second_pass'):
-            ranked = rank_posts(rows, query, keywords, facets=facets,
-                                as_of_dt=now, film_second_pass=True)
+        if keywords.get('film_second_pass') or keywords.get('universal_second_pass'):
+            ranked = rank_posts(
+                rows, query, keywords, facets=facets, as_of_dt=now,
+                film_second_pass=bool(keywords.get('film_second_pass')),
+                universal_second_pass=bool(keywords.get('universal_second_pass')))
         else:
             ranked = rank_posts(rows, query, keywords, facets=facets, as_of_dt=now)
 
