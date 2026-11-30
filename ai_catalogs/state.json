@@ -4,25 +4,6 @@
   "users_days": {},
   "queue": [
     {
-      "id": 272839106,
-      "topic": "Навчальні лекції, треніги для дітей та дорослих в сфері догляду за здоров’ям зубів; для некомерційних організацій; сфери: Освіта та наука, Соціальна та гуманітарна сфера, Медицина, Освіта в сфері здоров’я зубів; в Україні",
-      "requested_at": "2026-11-30T14:56:08.198Z",
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "education",
-          "social",
-          "medical"
-        ],
-        "custom_sector": "Освіта в сфері здоров’я зубів",
-        "geo": "ukraine",
-        "region": "",
-        "detail": "Навчальні лекції, треніги для дітей та дорослих в сфері догляду за здоров’ям зубів",
-        "applicant_role": "lead",
-        "funding_format": "grant_only"
-      }
-    },
-    {
       "id": 272839109,
       "topic": "Виготовлення засобів маскування; для некомерційних організацій; сфери: Соціальна та гуманітарна сфера, Допомога зсу; в Україні",
       "requested_at": "2026-11-30T15:03:23.714Z",
@@ -2200,6 +2181,49 @@
       },
       "published_on": "2026-11-28",
       "channel_url": "https://t.me/ngo_grants/4241"
+    },
+    {
+      "id": 272839106,
+      "topic": "Навчальні лекції, треніги для дітей та дорослих в сфері догляду за здоров’ям зубів; для некомерційних організацій; сфери: Освіта та наука, Соціальна та гуманітарна сфера, Медицина, Освіта в сфері здоров’я зубів; в Україні",
+      "reason": "no_candidate",
+      "engine_version": 13,
+      "checked_on": "2026-11-30",
+      "status": "published",
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "education",
+          "social",
+          "medical"
+        ],
+        "custom_sector": "Освіта в сфері здоров’я зубів",
+        "geo": "ukraine",
+        "region": "",
+        "detail": "Навчальні лекції, треніги для дітей та дорослих в сфері догляду за здоров’ям зубів",
+        "applicant_role": "lead",
+        "funding_format": "grant_only"
+      },
+      "quality_diagnostics": {
+        "prefilter": {
+          "examined": 3347,
+          "applicant_or_guard": 2120,
+          "expired_or_unknown_deadline": 402,
+          "sector": 281,
+          "unverified_grant_funding": 20,
+          "geography": 492,
+          "empty_text": 8,
+          "semantic_topic": 21,
+          "not_yet_open": 3,
+          "before_deduplication": 0,
+          "duplicate_programmes": 0,
+          "after_prefilter": 0
+        },
+        "ai_reviewed": 0,
+        "ai_selected": 0,
+        "final_results": 0
+      },
+      "published_on": "2026-11-30",
+      "channel_url": "https://t.me/ngo_grants/4285"
     }
   ],
   "v59_deliveries": {
