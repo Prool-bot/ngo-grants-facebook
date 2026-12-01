@@ -32,6 +32,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
+from catalog_request_integrity import applicant_parameter_conflict
 from catalog_universal_second_pass import broader_funded_activity_evidence
 from catalog_film_second_pass import broader_film_funding_evidence
 from catalog_grant_only_gate import grant_only_eligible
@@ -139,7 +140,7 @@ MIN_GAP_HOURS = 2
 # Review every candidate over successive scheduled runs to preserve free AI credits.
 AI_REVIEW_BATCH_SIZE = 12
 AI_REVIEW_BATCHES_PER_RUN = 3
-SEARCH_ENGINE_VERSION = 14  # Per-request quality telemetry and broad-service conditional review
+SEARCH_ENGINE_VERSION = 15  # Per-request quality telemetry and broad-service conditional review
 # Public status messages are independent of the 3-PDF/day quota.
 MAX_NO_RESULTS_PER_DAY = 3
 NO_RESULTS_REPEAT_DAYS = 7
@@ -4403,7 +4404,7 @@ def mark_no_results(state: dict, entry: dict, reason: str) -> dict:
     This function never contacts Telegram. Successful/failed sends are handled
     separately to avoid treating API or AI outages as a negative search result.
     """
-    if reason not in ('no_candidate', 'none_verified'):
+    if reason not in ('no_candidate', 'none_verified', 'conflicting_parameters'):
         raise ValueError('Unexpected no-results reason')
     request_id = int(entry['id'])
     if request_id <= 0:
@@ -4444,6 +4445,16 @@ def public_no_results_text(item: dict) -> str:
     """Post topic only, never a private Telegram account or chat ID."""
     topic = escape(sanitize_user_text(str(item['topic']))[:250])
     stamp = date.fromisoformat(item['checked_on']).strftime('%d.%m.%Y')
+    if item.get('reason') == 'conflicting_parameters':
+        return (
+            '⚠️ <b>NGO GRANTS — ПАРАМЕТРИ ЗАМОВЛЕННЯ</b>\n\n'
+            f'📌 <b>Запит:</b> «{topic}»\n\n'
+            'Виявлено суперечність між типом заявника, вибраним у меню, '
+            'та його позначенням у тексті теми. Пошук не виконувався, '
+            'щоб не видати хибний каталог. '
+            'Уточніть тип заявника та створіть нове замовлення.\n\n'
+            + (f'\n{order_link_line()}' if verified_order_url() else '')
+        )
     return (f'🔎 <b>РЕЗУЛЬТАТ ПОШУКУ NGO GRANTS</b>\n\n'
             f'📌 <b>Запит:</b> «{topic}»\n\n'
             '📭 <b>Відповідних актуальних можливостей не знайдено.</b>\n\n'
@@ -4710,6 +4721,15 @@ def make_one_catalog(state: dict, rows: list[dict], *, dry_run=False) -> bool:
     facets = normalized_menu_facets(entry.get('facets')) if entry.get('facets') is not None else None
     if entry.get('facets') is not None and facets is None:
         raise RuntimeError('Невірні фільтри в черзі, публікацію зупинено')
+    conflict = applicant_parameter_conflict(facets)
+    if conflict:
+        outcome = mark_no_results(state, entry, 'conflicting_parameters')
+        outcome['request_validation'] = conflict
+        state["queue"].pop(0)
+        state.pop("ai_review", None)
+        print("CATALOG_REQUEST_CONFLICT=" + json.dumps(
+            {"order_id": entry["id"], "problem": conflict}, ensure_ascii=False))
+        return True
     # Repeated queries do not call AI and do not create a second public post.
     if recent_no_result(state, query, facets=facets) is not None:
         mark_no_results(state, entry, 'no_candidate')
@@ -4813,6 +4833,20 @@ def make_one_catalog(state: dict, rows: list[dict], *, dry_run=False) -> bool:
             review["ai_reviewed"] = int(review.get("ai_reviewed", 0)) + len(batch)
             review.setdefault("selected_levels", {}).update(
                 {str(i): level for i, level in selected.items()})
+            # Audit all omitted candidates without inventing model rationale.
+            # Model output currently supplies only selected IDs; a rejection
+            # reason is unknown unless a later format explicitly provides it.
+            for row in batch:
+                ident = int(row["id"])
+                if ident not in selected:
+                    review.setdefault("ai_rejected", {})[str(ident)] = {
+                        "code": "not_selected_by_ai",
+                        "reason": "Модель не включила ID до direct/conditional; "
+                                  "конкретної причини у відповіді немає.",
+                        "second_pass": bool(
+                            row.get("_universal_second_pass")
+                            or row.get("_film_second_pass")),
+                    }
             review["selected_ids"].extend(i for i in selected
                                           if i not in review["selected_ids"])
         offset += len(segment)
@@ -4847,6 +4881,8 @@ def make_one_catalog(state: dict, rows: list[dict], *, dry_run=False) -> bool:
         "initial_candidates": len(candidate_ids),
         "ai_reviewed": int(review.get("ai_reviewed", 0)),
         "ai_selected": len(selected_ids),
+        "ai_rejected_count": len(review.get("ai_rejected", {})),
+        "ai_rejected_audit": review.get("ai_rejected", {}),
         "post_review_valid": len(picked),
         "discarded_after_review": len(selected_ids) - len(picked),
     }
