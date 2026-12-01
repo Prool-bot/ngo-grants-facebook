@@ -2,26 +2,7 @@
   "schema_version": 1,
   "last_update_id": 272838698,
   "users_days": {},
-  "queue": [
-    {
-      "id": 2408218694398831,
-      "topic": "Фінансування ГО, що допомагає українським біженцям з працевлаштуаванням; для некомерційних організацій; сфери: Соціальна та гуманітарна сфера, Підприємництво та інновації, Інтеграція біженців; міжнародні",
-      "requested_at": "2026-12-01T13:04:54.003Z",
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "social",
-          "business"
-        ],
-        "custom_sector": "Інтеграція біженців",
-        "geo": "international",
-        "region": "",
-        "detail": "Фінансування ГО, що допомагає українським біженцям з працевлаштуаванням",
-        "applicant_role": "lead",
-        "funding_format": "any"
-      }
-    }
-  ],
+  "queue": [],
   "published": [
     {
       "id": 272838672,
@@ -1917,9 +1898,45 @@
         "applicant_role": "lead",
         "funding_format": "any"
       }
+    },
+    {
+      "id": 2408218694398831,
+      "topic": "Фінансування ГО, що допомагає українським біженцям з працевлаштуаванням; для некомерційних організацій; сфери: Соціальна та гуманітарна сфера, Підприємництво та інновації, Інтеграція біженців; міжнародні",
+      "title": "Фінансування ГО, що допомагає українським біженцям з працевлаштуаванням — міжнародні можливості",
+      "channel_url": "https://t.me/ngo_grants/4317",
+      "channel_urls": [
+        "https://t.me/ngo_grants/4317"
+      ],
+      "channel_tiers": [
+        "conditional"
+      ],
+      "pdf": "ai_catalogs/pdfs/ngo_grants_v59_order_2408218694398831_conditional.pdf",
+      "pdfs": [
+        "ai_catalogs/pdfs/ngo_grants_v59_order_2408218694398831_conditional.pdf"
+      ],
+      "post_ids": [
+        338,
+        3080
+      ],
+      "published_on": "2026-12-01",
+      "valid_until": "2026-12-31",
+      "v59_document_count": 1,
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "social",
+          "business"
+        ],
+        "custom_sector": "Інтеграція біженців",
+        "geo": "international",
+        "region": "",
+        "detail": "Фінансування ГО, що допомагає українським біженцям з працевлаштуаванням",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      }
     }
   ],
-  "last_post_at": "2026-11-30T17:31:04.270474+00:00",
+  "last_post_at": "2026-12-01T13:15:38.472241+00:00",
   "bot_profile_version": 1,
   "gateway_seen_ids": [
     272838699,
@@ -3800,138 +3817,5 @@
         }
       }
     }
-  },
-  "ai_review": {
-    "request_id": 2408218694398831,
-    "title": "Фінансування ГО, що допомагає українським біженцям з працевлаштуаванням — міжнародні можливості",
-    "keywords": {
-      "title": "Фінансування ГО, що допомагає українським біженцям з працевлаштуаванням — міжнародні можливості",
-      "subject": "Фінансування ГО, що допомагає українським біженцям з працевлаштуаванням",
-      "source_query": "Фінансування ГО, що допомагає українським біженцям з працевлаштуаванням",
-      "activity": "Фінансування ГО, що допомагає українським біженцям з працевлаштуаванням",
-      "applicant": "Некомерційна організація",
-      "requirements": [
-        "підтримка українських біженців",
-        "сприяння працевлаштуванню",
-        "Тип заявника (обов’язково): Некомерційна організація",
-        "Сфери (будь-яка обрана): соціальна та гуманітарна сфера, підприємництво та інновації, Інтеграція біженців",
-        "Географія (обов’язково): міжнародні можливості"
-      ],
-      "query_anchors": [
-        "допом",
-        "біжен",
-        "праце"
-      ],
-      "semantic_terms": [
-        "праце",
-        "біжен",
-        "emplo",
-        "refug",
-        "інтег",
-        "profe",
-        "integ",
-        "зайня",
-        "suppo",
-        "соціа",
-        "адапт",
-        "socia",
-        "adapt",
-        "пошук",
-        "робот",
-        "job",
-        "seeki"
-      ],
-      "topic_groups": [
-        [
-          "допом",
-          "біжен",
-          "праце"
-        ]
-      ],
-      "topic_synonyms": [
-        [
-          "працевлаштування біженців",
-          "employment of refugees"
-        ],
-        [
-          "підтримка біженців",
-          "refugee assistance"
-        ]
-      ],
-      "region_root": "",
-      "audience": "any",
-      "regional_focus": false,
-      "applicant_required": false,
-      "applicant_only": false,
-      "applicant_phrases": [],
-      "version": 14,
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "social",
-          "business"
-        ],
-        "custom_sector": "Інтеграція біженців",
-        "geo": "international",
-        "region": "",
-        "detail": "Фінансування ГО, що допомагає українським біженцям з працевлаштуаванням",
-        "applicant_role": "lead",
-        "funding_format": "any"
-      },
-      "clarification_questions": [],
-      "film_second_pass": false,
-      "universal_second_pass": true
-    },
-    "candidate_ids": [
-      3180,
-      3179,
-      3446,
-      3415,
-      3113,
-      338,
-      1142,
-      2775,
-      4205,
-      3080
-    ],
-    "offset": 10,
-    "selected_ids": [
-      338,
-      3080
-    ],
-    "selected_levels": {
-      "338": "conditional",
-      "3080": "conditional"
-    },
-    "quality_prefilter": {
-      "examined": 3359,
-      "geography": 1376,
-      "expired_or_unknown_deadline": 210,
-      "applicant_or_guard": 1475,
-      "sector": 214,
-      "semantic_topic": 25,
-      "applicant_evidence_missing": 48,
-      "empty_text": 8,
-      "not_yet_open": 3,
-      "before_deduplication": 0,
-      "duplicate_programmes": 0,
-      "after_prefilter": 0,
-      "universal_second_pass": {
-        "examined": 3359,
-        "geography": 1376,
-        "expired_or_unknown_deadline": 210,
-        "applicant_or_guard": 1475,
-        "sector": 214,
-        "semantic_topic": 15,
-        "applicant_evidence_missing": 48,
-        "empty_text": 8,
-        "not_yet_open": 3,
-        "before_deduplication": 10,
-        "duplicate_programmes": 0,
-        "after_prefilter": 10
-      },
-      "universal_second_pass_candidates": 10
-    },
-    "ai_reviewed": 10
   }
 }
