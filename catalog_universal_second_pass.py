@@ -102,6 +102,25 @@ def broader_funded_activity_evidence(post: str, detail: str) -> bool:
     scope = _positive_scope(post)
     if not scope or not _FUNDING.search(scope):
         return False
+    # Compound request guard: "employment of Ukrainian refugees" is an
+    # activity AND beneficiary, not merely generic aid, organisational support
+    # or economic empowerment. Never turn an unrelated unrestricted grant
+    # into an employment/refugee opportunity.
+    employment = re.search(
+        r"працевлаштув\w*|зайнятост\w*|employment|job\s+placement", detail)
+    refugees = re.search(
+        r"біженц\w*|біженк\w*|переміщен\w*|refugees?|displaced", detail)
+    if employment:
+        if not re.search(
+                r"працевлаштув\w*|працевлаштован\w*|зайнятост\w*|"
+                r"employment|job\s+placement|job\s+matching|"
+                r"livelihoods?\s+(?:for|support)", scope):
+            return False
+    if refugees:
+        if not re.search(
+                r"біженц\w*|біженк\w*|переміщен\w*|"
+                r"refugees?|displaced|\bidps?\b", scope):
+            return False
     # Check the same funded activity family. This avoids replacing e.g.
     # dental-care training with a dentistry prize or a health research paper.
     for query, funded in _ACTIONS:
