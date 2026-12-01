@@ -4447,15 +4447,15 @@ def public_no_results_text(item: dict) -> str:
     stamp = date.fromisoformat(item['checked_on']).strftime('%d.%m.%Y')
     if item.get('reason') == 'conflicting_parameters':
         return (
-            '⚠️ <b>NGO GRANTS — ПАРАМЕТРИ ЗАМОВЛЕННЯ</b>\\n\\n'
-            f'📌 <b>Запит:</b> «{topic}»\\n\\n'
+            '⚠️ <b>NGO GRANTS — ПАРАМЕТРИ ЗАМОВЛЕННЯ</b>\n\n'
+            f'📌 <b>Запит:</b> «{topic}»\n\n'
             'Виявлено суперечність між типом заявника, вибраним у меню, '
             'та його позначенням у тексті теми. Пошук не виконувався, '
             'щоб не видати хибний каталог. '
-            'Уточніть тип заявника та створіть нове замовлення.\\n\\n'
-            + (f'\\n{order_link_line()}' if verified_order_url() else '')
+            'Уточніть тип заявника та створіть нове замовлення.\n\n'
+            + (f'\n{order_link_line()}' if verified_order_url() else '')
         )
-    return (f'🔎 <b>РЕЗУЛЬТАТ ПОШУКУ NGO GRANTS</b>\\n\\n'
+    return (f'🔎 <b>РЕЗУЛЬТАТ ПОШУКУ NGO GRANTS</b>\n\n'
             f'📌 <b>Запит:</b> «{topic}»\n\n'
             '📭 <b>Відповідних актуальних можливостей не знайдено.</b>\n\n'
             f'📅 Станом на {stamp} пошук у доступному архіві @ngo_grants '
