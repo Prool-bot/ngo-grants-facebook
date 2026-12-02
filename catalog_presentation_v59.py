@@ -6,6 +6,7 @@ search the archive, send Telegram messages, or alter the stored order queue.
 from __future__ import annotations
 
 from datetime import date, datetime
+from catalog_documentary_precision import documentary_film_support
 from catalog_grant_only_gate import grant_only_eligible
 from catalog_guard_v57 import quality_status
 from catalog_precision_guard import supports_explicit_open_applicants, same_grant_round
@@ -54,6 +55,14 @@ def partition_reviewed_rows(rows: list[dict], facets: dict | None,
         if facets is not None and not supports_explicit_open_applicants(
                 row.get("text") or "", facets.get("detail") or ""):
             continue
+        # Last-line safeguard: AI and candidate retrieval must not turn
+        # archival/historical 'documents' into documentary film funding.
+        if facets is not None:
+            subject = facets.get("detail") or facets.get("custom_sector") or ""
+            from ngo_grants_ai import documentary_request
+            if documentary_request(subject) and not documentary_film_support(
+                    row.get("text") or ""):
+                continue
         # Hard funding gate: do not publish a non-grant or an unverified
         # funding mechanism even in the conditional grant-only PDF.
         if not grant_only_eligible(row.get("text") or "", facets):
