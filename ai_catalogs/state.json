@@ -2,7 +2,25 @@
   "schema_version": 1,
   "last_update_id": 272838698,
   "users_days": {},
-  "queue": [],
+  "queue": [
+    {
+      "id": 2477419299783879,
+      "topic": "Документальне; для некомерційних організацій; сфери: Освіта та наука, Кіно; в Україні",
+      "requested_at": "2026-12-02T14:13:00.992Z",
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "education"
+        ],
+        "custom_sector": "Кіно",
+        "geo": "ukraine",
+        "region": "",
+        "detail": "Документальне",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      }
+    }
+  ],
   "published": [
     {
       "id": 272838672,
@@ -1978,6 +1996,7 @@
     2408218694398831,
     2433977516218212,
     2473512557312894,
+    2477419299783879,
     2497259707351563,
     2504323132886705,
     2524199553564298
@@ -3893,6 +3912,192 @@
           ]
         }
       }
+    },
+    "2477419299783879": {
+      "fingerprint": "02b47dd48e454fa1a02491422f344221d014787ce294fe80f1ecef639b5abe78",
+      "documents": [
+        {
+          "tier": "conditional",
+          "path": "ai_catalogs/pdfs/ngo_grants_v59_order_2477419299783879_conditional.pdf",
+          "caption": "📚 УМОВНІ МОЖЛИВОСТІ — ПОТРІБНА ПЕРЕВІРКА: Документальне — Україна\n\n🤖 Добірку підготовлено з дописів @ngo_grants.\n📌 Запит: Документальне\n👥 Заявник: Некомерційна організація\n🌍 Географія: Україна\n📄 Можливостей: 2 (прямі: 0; умовні: 2).\n🔗 У PDF — посилання на оригінальні дописи.\n⚠️ Умовна відповідність не гарантує права подання. Перевіряйте актуальні правила й дедлайни.\n\n🤖 Знайти гранти: https://t.me/ngogratsAI_bot?startapp=ngo_grants\n\n❤️ Якщо наші матеріали корисні для вас, підтримайте розвиток NGO Grants.\nhttps://donatello.to/NGO_Grants",
+          "status": "sending",
+          "message_id": null,
+          "started_at": "2026-12-02T14:15:53.322530+00:00"
+        }
+      ],
+      "metadata": {
+        "title": "Документальне — Україна",
+        "query": "Документальне; для некомерційних організацій; сфери: Освіта та наука, Кіно; в Україні",
+        "facets": {
+          "audience": "nonprofit",
+          "sectors": [
+            "education"
+          ],
+          "custom_sector": "Кіно",
+          "geo": "ukraine",
+          "region": "",
+          "detail": "Документальне",
+          "applicant_role": "lead",
+          "funding_format": "any"
+        },
+        "quality_diagnostics": {
+          "prefilter": {
+            "examined": 3394,
+            "strict_topic": 3345,
+            "empty_text": 8,
+            "applicant_or_guard": 35,
+            "geography": 2,
+            "applicant_evidence_missing": 1,
+            "not_yet_open": 3,
+            "before_deduplication": 0,
+            "duplicate_programmes": 0,
+            "after_prefilter": 0,
+            "universal_second_pass": {
+              "examined": 3394,
+              "strict_topic": 3187,
+              "expired_or_unknown_deadline": 11,
+              "applicant_or_guard": 129,
+              "empty_text": 8,
+              "sector": 37,
+              "geography": 13,
+              "applicant_evidence_missing": 4,
+              "not_yet_open": 3,
+              "before_deduplication": 2,
+              "duplicate_programmes": 0,
+              "after_prefilter": 2
+            },
+            "universal_second_pass_candidates": 2
+          },
+          "initial_candidates": 2,
+          "ai_reviewed": 2,
+          "ai_selected": 2,
+          "ai_rejected_count": 0,
+          "ai_rejected_audit": {},
+          "post_review_valid": 2,
+          "discarded_after_review": 0,
+          "final_direct": 0,
+          "final_conditional": 2
+        },
+        "post_ids": [
+          1940,
+          3448
+        ],
+        "valid_until": "2027-02-24",
+        "pdf_sha256": {
+          "conditional": "c35882b2efe59e1cc3fbf84f52d589782de43f10b5460cf0ed00aff3a4838819"
+        },
+        "deadlines_by_tier": {
+          "conditional": [
+            "2026-12-15",
+            "2027-02-24"
+          ]
+        }
+      }
     }
+  },
+  "ai_review": {
+    "request_id": 2477419299783879,
+    "title": "Документальне — Україна",
+    "keywords": {
+      "title": "Документальне — Україна",
+      "subject": "Документальне",
+      "source_query": "Документальне",
+      "activity": "Документальне",
+      "applicant": "Некомерційна організація",
+      "requirements": [
+        "Тип заявника (обов’язково): Некомерційна організація",
+        "Сфери (будь-яка обрана): освіта та наука, Кіно",
+        "Географія (обов’язково): Україна"
+      ],
+      "query_anchors": [
+        "докум"
+      ],
+      "semantic_terms": [
+        "докум",
+        "фільм",
+        "docum",
+        "film",
+        "non",
+        "ficti",
+        "cinem",
+        "produ",
+        "неігр",
+        "кіно"
+      ],
+      "topic_groups": [
+        [
+          "докум"
+        ]
+      ],
+      "topic_synonyms": [
+        [
+          "Документальне кіно",
+          "Documentary filmmaking"
+        ]
+      ],
+      "region_root": "",
+      "audience": "any",
+      "regional_focus": false,
+      "applicant_required": false,
+      "applicant_only": false,
+      "applicant_phrases": [],
+      "version": 15,
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "education"
+        ],
+        "custom_sector": "Кіно",
+        "geo": "ukraine",
+        "region": "",
+        "detail": "Документальне",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      },
+      "clarification_questions": [],
+      "film_second_pass": false,
+      "universal_second_pass": true
+    },
+    "candidate_ids": [
+      3448,
+      1940
+    ],
+    "offset": 2,
+    "selected_ids": [
+      1940,
+      3448
+    ],
+    "selected_levels": {
+      "1940": "conditional",
+      "3448": "conditional"
+    },
+    "quality_prefilter": {
+      "examined": 3394,
+      "strict_topic": 3345,
+      "empty_text": 8,
+      "applicant_or_guard": 35,
+      "geography": 2,
+      "applicant_evidence_missing": 1,
+      "not_yet_open": 3,
+      "before_deduplication": 0,
+      "duplicate_programmes": 0,
+      "after_prefilter": 0,
+      "universal_second_pass": {
+        "examined": 3394,
+        "strict_topic": 3187,
+        "expired_or_unknown_deadline": 11,
+        "applicant_or_guard": 129,
+        "empty_text": 8,
+        "sector": 37,
+        "geography": 13,
+        "applicant_evidence_missing": 4,
+        "not_yet_open": 3,
+        "before_deduplication": 2,
+        "duplicate_programmes": 0,
+        "after_prefilter": 2
+      },
+      "universal_second_pass_candidates": 2
+    },
+    "ai_reviewed": 2
   }
 }
