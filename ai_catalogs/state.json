@@ -1968,6 +1968,7 @@
     272839103,
     272839106,
     272839109,
+    2272123185064121,
     2297633095639260,
     2320830316557506,
     2331338033558852,
@@ -2346,6 +2347,82 @@
       },
       "published_on": "2026-12-01",
       "channel_url": "https://t.me/ngo_grants/4291"
+    },
+    {
+      "id": 2272123185064121,
+      "topic": "Спортивні заходи тта тренування для молоді; для некомерційних організацій; сфери: Освіта та наука, Розвиток студентського спорту",
+      "reason": "none_verified",
+      "engine_version": 15,
+      "checked_on": "2026-12-02",
+      "status": "published",
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "education"
+        ],
+        "custom_sector": "Розвиток студентського спорту",
+        "geo": "all",
+        "region": "",
+        "detail": "Спортивні заходи тта тренування для молоді",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      },
+      "quality_diagnostics": {
+        "prefilter": {
+          "examined": 3381,
+          "applicant_or_guard": 2368,
+          "expired_or_unknown_deadline": 272,
+          "sector": 553,
+          "applicant_evidence_missing": 143,
+          "empty_text": 8,
+          "semantic_topic": 34,
+          "not_yet_open": 3,
+          "before_deduplication": 0,
+          "duplicate_programmes": 0,
+          "after_prefilter": 0,
+          "universal_second_pass": {
+            "examined": 3381,
+            "applicant_or_guard": 2368,
+            "expired_or_unknown_deadline": 272,
+            "sector": 553,
+            "applicant_evidence_missing": 143,
+            "empty_text": 8,
+            "semantic_topic": 30,
+            "not_yet_open": 3,
+            "before_deduplication": 4,
+            "duplicate_programmes": 1,
+            "after_prefilter": 3
+          },
+          "universal_second_pass_candidates": 3
+        },
+        "initial_candidates": 3,
+        "ai_reviewed": 3,
+        "ai_selected": 0,
+        "ai_rejected_count": 3,
+        "ai_rejected_audit": {
+          "3448": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": true
+          },
+          "2246": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": true
+          },
+          "3381": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": true
+          }
+        },
+        "post_review_valid": 0,
+        "discarded_after_review": 0,
+        "final_direct": 0,
+        "final_conditional": 0
+      },
+      "published_on": "2026-12-02",
+      "channel_url": "https://t.me/ngo_grants/4335"
     }
   ],
   "v59_deliveries": {
