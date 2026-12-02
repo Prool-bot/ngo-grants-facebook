@@ -3,6 +3,7 @@ import copy
 import os
 import tempfile
 import unittest
+from datetime import timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -16,7 +17,7 @@ def post(i):
               "🎯 ЩО ПІДТРИМУЄТЬСЯ: соціальні послуги.\n"
               f"🔗 https://t.me/ngo_grants/{i}"),
         _title=f"Соціальний грант №{i}", _score=10-i,
-        _deadline="2026-12-01", _rolling=False, link=f"https://t.me/ngo_grants/{i}")
+        _deadline=(app.today_kyiv() + timedelta(days=30)).isoformat(), _rolling=False, link=f"https://t.me/ngo_grants/{i}")
 
 class PreviewSafetyTests(unittest.TestCase):
     def test_dry_run_produces_two_separate_calls_and_never_sends_or_saves(self):
