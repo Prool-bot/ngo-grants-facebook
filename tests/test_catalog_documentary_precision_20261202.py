@@ -65,7 +65,15 @@ class DocumentaryFilmPrecisionTests(unittest.TestCase):
             "ХТО МОЖЕ ПОДАВАТИСЯ: автори документальних фільмів."))
 
     def test_prefilter_blocks_historical_documents_even_on_fallback(self):
-        plan = ai._menu_plan(DOC, "Документальне")
+        plan = dict(
+            version=ai.SEARCH_ENGINE_VERSION, title="Документальне",
+            subject="Документальне", activity="Документальне",
+            applicant="Некомерційні організації", requirements=[],
+            topic_groups=[["документальне"]], topic_synonyms=[],
+            semantic_terms=[], query_anchors=[], audience="any",
+            region_root="", regional_focus=False,
+            applicant_required=False, facets=DOC,
+        )
         rows = [{"id": 1940, "text": ARCHIVE_1940},
                 {"id": 3448, "text": ARCHIVE_3448}]
         for second in (False, True):
