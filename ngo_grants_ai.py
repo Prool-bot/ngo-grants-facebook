@@ -34,6 +34,7 @@ import urllib.request
 from zoneinfo import ZoneInfo
 from catalog_request_integrity import applicant_parameter_conflict
 from catalog_universal_second_pass import broader_funded_activity_evidence
+from catalog_documentary_precision import documentary_film_support
 from catalog_film_second_pass import broader_film_funding_evidence
 from catalog_grant_only_gate import grant_only_eligible
 from catalog_guard_v57 import quality_status, clarification_questions, applicant_evidence
@@ -140,7 +141,7 @@ MIN_GAP_HOURS = 2
 # Review every candidate over successive scheduled runs to preserve free AI credits.
 AI_REVIEW_BATCH_SIZE = 12
 AI_REVIEW_BATCHES_PER_RUN = 3
-SEARCH_ENGINE_VERSION = 15  # Per-request quality telemetry and broad-service conditional review
+SEARCH_ENGINE_VERSION = 16  # Per-request quality telemetry and broad-service conditional review
 # Public status messages are independent of the 3-PDF/day quota.
 MAX_NO_RESULTS_PER_DAY = 3
 NO_RESULTS_REPEAT_DAYS = 7
@@ -2324,12 +2325,18 @@ def rank_posts(rows: list[dict], query: str, keywords: list[str] | dict,
         if facets and not supports_explicit_open_applicants(content, facets.get('detail') or ''):
             qa['explicit_applicant_modes'] += 1
             continue
+        # Documentary-film requests are a specialised funded deliverable.
+        # Historical documents and generic audiovisual material cannot count.
+        if documentary_request(narrow) and not documentary_film_support(content):
+            qa['documentary_film_scope'] += 1
+            continue
         film_broader = bool(
             film_second_pass and (film_request(narrow) or documentary_request(narrow))
             and broader_film_funding_evidence(content))
         universal_broader = bool(
-            universal_second_pass and
-            broader_funded_activity_evidence(content, narrow))
+            universal_second_pass and not documentary_request(narrow)
+            and not film_request(narrow)
+            and broader_funded_activity_evidence(content, narrow))
         if (narrow and not strict_topic_match(narrow, content)
                 and not film_broader and not universal_broader):
             qa['strict_topic'] += 1
@@ -2902,6 +2909,9 @@ def ai_classify(query: str, ranked: list[dict]) -> dict[int, str]:
                 if guard == 'reject':
                     continue
                 specific = facets.get('detail') or facets.get('custom_sector') or '' if facets else query
+                if (documentary_request(specific) and
+                        not documentary_film_support(row.get('text') or '')):
+                    continue
                 if (not strict_topic_match(specific, row.get('text') or '')
                         and not (row.get('_film_second_pass')
                                  and broader_film_funding_evidence(row.get('text') or ''))
@@ -4751,8 +4761,11 @@ def make_one_catalog(state: dict, rows: list[dict], *, dry_run=False) -> bool:
         prefilter_qa = {}
         ranked = rank_posts(rows, query, keywords, facets=facets,
                             as_of_dt=now, diagnostics=prefilter_qa)
-        if not ranked and film_request(facets.get('detail') or facets.get('custom_sector') or query
-                                      if facets else query):
+        if not ranked and (film_request(
+                facets.get('detail') or facets.get('custom_sector') or query
+                if facets else query) or documentary_request(
+                facets.get('detail') or facets.get('custom_sector') or query
+                if facets else query)):
             # Only after zero first-pass matches; do not weaken universal
             # applicant, geography, deadline, or grant-only funding guards.
             fallback_qa = {}
@@ -4767,7 +4780,7 @@ def make_one_catalog(state: dict, rows: list[dict], *, dry_run=False) -> bool:
             # format, or unrelated subjects to produce a second pass.
             narrow = (facets.get('detail') or facets.get('custom_sector') or ''
                       if facets else query)
-            if narrow:
+            if narrow and not documentary_request(narrow) and not film_request(narrow):
                 broad_qa = {}
                 ranked = rank_posts(
                     rows, query, keywords, facets=facets, as_of_dt=now,
