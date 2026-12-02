@@ -3,6 +3,7 @@ import copy
 import os
 import tempfile
 import unittest
+from datetime import timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -13,7 +14,7 @@ def post(i):
       text=f"📚 Соціальний грант {i}\n👥 ХТО МОЖЕ ПОДАВАТИСЯ: громадські організації.\n"
            "🎯 ЩО ПІДТРИМУЄТЬСЯ: соціальні послуги.",
       _title=f"Соціальний грант {i}",_score=10-i,
-      _deadline="2026-12-01",_rolling=False)
+      _deadline=(app.today_kyiv() + timedelta(days=30)).isoformat(),_rolling=False)
 
 class EndToEndDeliveryTests(unittest.TestCase):
     def test_successful_two_document_delivery_mutates_queue_only_after_both(self):
