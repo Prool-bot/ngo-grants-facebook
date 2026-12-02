@@ -2020,44 +2020,6 @@
   ],
   "no_results": [
     {
-      "id": 272838749,
-      "topic": "Програми розвитку інформаційних технологій, комп'ютерні наукт",
-      "reason": "no_candidate",
-      "checked_on": "2026-10-18",
-      "status": "published",
-      "published_on": "2026-10-18",
-      "channel_url": "https://t.me/ngo_grants/3295"
-    },
-    {
-      "id": 272838754,
-      "topic": "Гранти для місцевих НГО",
-      "reason": "no_candidate",
-      "checked_on": "2026-10-18",
-      "status": "published",
-      "published_on": "2026-10-18",
-      "channel_url": "https://t.me/ngo_grants/3306"
-    },
-    {
-      "id": 272838797,
-      "topic": "Документальне кіно; для некомерційних організацій; сфери: Культура та мистецтво, Медіа та журналістика; міжнародні",
-      "reason": "no_candidate",
-      "checked_on": "2026-10-18",
-      "status": "published",
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "culture",
-          "media"
-        ],
-        "custom_sector": "",
-        "geo": "international",
-        "region": "",
-        "detail": "Документальне кіно"
-      },
-      "published_on": "2026-10-18",
-      "channel_url": "https://t.me/ngo_grants/3322"
-    },
-    {
       "id": 272838877,
       "topic": "Встановлення оранжереї, пасіки; для некомерційних організацій; сфери: Сільське господарство; у Дніпропетровській області",
       "reason": "no_candidate",
