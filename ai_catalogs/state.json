@@ -2,25 +2,7 @@
   "schema_version": 1,
   "last_update_id": 272838698,
   "users_days": {},
-  "queue": [
-    {
-      "id": 2441230270304761,
-      "topic": "Гранти для ГО; для некомерційних організацій; сфери: Соціальна та гуманітарна сфера, молодіжні ініціативи; в Україні",
-      "requested_at": "2026-12-04T12:06:37.540Z",
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "social"
-        ],
-        "custom_sector": "молодіжні ініціативи",
-        "geo": "ukraine",
-        "region": "",
-        "detail": "Гранти для ГО",
-        "applicant_role": "lead",
-        "funding_format": "any"
-      }
-    }
-  ],
+  "queue": [],
   "published": [
     {
       "id": 272838672,
@@ -1987,9 +1969,54 @@
         "applicant_role": "lead",
         "funding_format": "any"
       }
+    },
+    {
+      "id": 2441230270304761,
+      "topic": "Гранти для ГО; для некомерційних організацій; сфери: Соціальна та гуманітарна сфера, молодіжні ініціативи; в Україні",
+      "title": "Гранти для ГО — Україна",
+      "channel_url": "https://t.me/ngo_grants/4408",
+      "channel_urls": [
+        "https://t.me/ngo_grants/4408",
+        "https://t.me/ngo_grants/4409"
+      ],
+      "channel_tiers": [
+        "direct",
+        "conditional"
+      ],
+      "pdf": "ai_catalogs/pdfs/ngo_grants_v59_order_2441230270304761_direct.pdf",
+      "pdfs": [
+        "ai_catalogs/pdfs/ngo_grants_v59_order_2441230270304761_direct.pdf",
+        "ai_catalogs/pdfs/ngo_grants_v59_order_2441230270304761_conditional.pdf"
+      ],
+      "post_ids": [
+        338,
+        4014,
+        19,
+        3080,
+        3660,
+        211,
+        3715,
+        2337,
+        2363
+      ],
+      "published_on": "2026-12-04",
+      "valid_until": "2027-01-03",
+      "v59_document_count": 2,
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "social"
+        ],
+        "custom_sector": "молодіжні ініціативи",
+        "geo": "ukraine",
+        "region": "",
+        "detail": "Гранти для ГО",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      }
     }
   ],
-  "last_post_at": "2026-12-02T14:15:43.211802+00:00",
+  "last_post_at": "2026-12-04T12:15:42.054681+00:00",
   "bot_profile_version": 1,
   "gateway_seen_ids": [
     272838699,
@@ -4135,169 +4162,6 @@
         }
       },
       "navigation_status": "linked"
-    }
-  },
-  "ai_review": {
-    "request_id": 2441230270304761,
-    "title": "Гранти для ГО — Україна",
-    "keywords": {
-      "title": "Гранти для ГО — Україна",
-      "subject": "Гранти для ГО",
-      "source_query": "Гранти для ГО",
-      "activity": "Гранти для ГО",
-      "applicant": "Некомерційна організація",
-      "requirements": [
-        "Тип заявника (обов’язково): Некомерційна організація",
-        "Сфери (будь-яка обрана): соціальна та гуманітарна сфера, молодіжні ініціативи",
-        "Географія (обов’язково): Україна"
-      ],
-      "query_anchors": [],
-      "semantic_terms": [
-        "civil",
-        "socie",
-        "non",
-        "profi",
-        "commu",
-        "socia",
-        "initi",
-        "publi",
-        "secto",
-        "activ"
-      ],
-      "topic_groups": [],
-      "topic_synonyms": [],
-      "region_root": "",
-      "audience": "any",
-      "regional_focus": false,
-      "applicant_required": false,
-      "applicant_only": true,
-      "applicant_phrases": [],
-      "version": 16,
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "social"
-        ],
-        "custom_sector": "молодіжні ініціативи",
-        "geo": "ukraine",
-        "region": "",
-        "detail": "Гранти для ГО",
-        "applicant_role": "lead",
-        "funding_format": "any"
-      },
-      "clarification_questions": [],
-      "film_second_pass": false,
-      "universal_second_pass": false
-    },
-    "candidate_ids": [
-      4014,
-      2337,
-      19,
-      2996,
-      3052,
-      3113,
-      338,
-      2650,
-      211,
-      2973,
-      3715,
-      4190,
-      4205,
-      2363,
-      3080,
-      3660,
-      4130,
-      1265,
-      1304
-    ],
-    "offset": 19,
-    "selected_ids": [
-      4014,
-      19,
-      338,
-      2337,
-      211,
-      3715,
-      3080,
-      3660,
-      2363
-    ],
-    "selected_levels": {
-      "4014": "direct",
-      "19": "direct",
-      "338": "direct",
-      "2337": "conditional",
-      "211": "conditional",
-      "3715": "conditional",
-      "3080": "direct",
-      "3660": "direct",
-      "2363": "conditional"
-    },
-    "quality_prefilter": {
-      "examined": 3433,
-      "applicant_or_guard": 2087,
-      "expired_or_unknown_deadline": 253,
-      "sector": 472,
-      "applicant_evidence_missing": 92,
-      "geography": 499,
-      "empty_text": 8,
-      "not_yet_open": 3,
-      "before_deduplication": 19,
-      "duplicate_programmes": 0,
-      "after_prefilter": 19
-    },
-    "ai_reviewed": 19,
-    "ai_rejected": {
-      "2996": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "3052": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "3113": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "2650": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "2973": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "4190": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "4205": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "4130": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "1265": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "1304": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      }
     }
   }
 }
