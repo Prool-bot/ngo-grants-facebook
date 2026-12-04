@@ -4,23 +4,6 @@
   "users_days": {},
   "queue": [
     {
-      "id": 2330840438600727,
-      "topic": "творчі ідеї; для фізичних осіб; сфери: Культура та мистецтво",
-      "requested_at": "2026-12-04T15:44:26.725Z",
-      "facets": {
-        "audience": "individual",
-        "sectors": [
-          "culture"
-        ],
-        "custom_sector": "",
-        "geo": "all",
-        "region": "",
-        "detail": "творчі ідеї",
-        "applicant_role": "either",
-        "funding_format": "any"
-      }
-    },
-    {
       "id": 2457982924409622,
       "topic": "Гранти для ГО на адвокацію; для некомерційних організацій; сфери: Права людини, Відбудова та розвиток громад, Соціальна та гуманітарна сфера, Адвокація, інклюзивністб; у Кіровоградській області",
       "requested_at": "2026-12-04T16:28:21.446Z",
@@ -2051,9 +2034,74 @@
         "applicant_role": "lead",
         "funding_format": "any"
       }
+    },
+    {
+      "id": 2330840438600727,
+      "topic": "творчі ідеї; для фізичних осіб; сфери: Культура та мистецтво",
+      "title": "творчі ідеї",
+      "channel_url": "https://t.me/ngo_grants/4414",
+      "channel_urls": [
+        "https://t.me/ngo_grants/4414",
+        "https://t.me/ngo_grants/4415"
+      ],
+      "channel_tiers": [
+        "direct",
+        "conditional"
+      ],
+      "pdf": "ai_catalogs/pdfs/ngo_grants_v59_order_2330840438600727_direct.pdf",
+      "pdfs": [
+        "ai_catalogs/pdfs/ngo_grants_v59_order_2330840438600727_direct.pdf",
+        "ai_catalogs/pdfs/ngo_grants_v59_order_2330840438600727_conditional.pdf"
+      ],
+      "post_ids": [
+        3236,
+        3926,
+        3553,
+        4169,
+        3882,
+        1188,
+        3654,
+        3148,
+        3958,
+        3720,
+        3728,
+        3247,
+        3301,
+        1651,
+        759,
+        500,
+        4072,
+        4166,
+        4170,
+        3959,
+        2896,
+        583,
+        3692,
+        3334,
+        3310,
+        4189,
+        2479,
+        3029,
+        3486
+      ],
+      "published_on": "2026-12-05",
+      "valid_until": "2027-01-04",
+      "v59_document_count": 2,
+      "facets": {
+        "audience": "individual",
+        "sectors": [
+          "culture"
+        ],
+        "custom_sector": "",
+        "geo": "all",
+        "region": "",
+        "detail": "творчі ідеї",
+        "applicant_role": "either",
+        "funding_format": "any"
+      }
     }
   ],
-  "last_post_at": "2026-12-04T12:15:42.054681+00:00",
+  "last_post_at": "2026-12-04T22:01:00.308575+00:00",
   "bot_profile_version": 1,
   "gateway_seen_ids": [
     272838699,
@@ -4375,256 +4423,6 @@
         }
       },
       "navigation_status": "linked"
-    }
-  },
-  "ai_review": {
-    "request_id": 2330840438600727,
-    "title": "творчі ідеї",
-    "keywords": {
-      "title": "творчі ідеї",
-      "subject": "творчі ідеї",
-      "source_query": "творчі ідеї",
-      "activity": "творчі ідеї",
-      "applicant": "Фізична особа",
-      "requirements": [
-        "Тип заявника (обов’язково): Фізична особа",
-        "Сфери (будь-яка обрана): культура та мистецтво",
-        "Географія (обов’язково): усі регіони"
-      ],
-      "query_anchors": [
-        "ідеї"
-      ],
-      "semantic_terms": [
-        "ідеї",
-        "ideas",
-        "креат",
-        "худож",
-        "creat",
-        "автор",
-        "конце",
-        "autho",
-        "conce",
-        "мисле",
-        "think"
-      ],
-      "topic_groups": [
-        [
-          "ідеї"
-        ]
-      ],
-      "topic_synonyms": [
-        [
-          "творчі ідеї",
-          "креативні концепції"
-        ]
-      ],
-      "region_root": "",
-      "audience": "any",
-      "regional_focus": false,
-      "applicant_required": false,
-      "applicant_only": false,
-      "applicant_phrases": [],
-      "version": 16,
-      "facets": {
-        "audience": "individual",
-        "sectors": [
-          "culture"
-        ],
-        "custom_sector": "",
-        "geo": "all",
-        "region": "",
-        "detail": "творчі ідеї",
-        "applicant_role": "either",
-        "funding_format": "any"
-      },
-      "clarification_questions": [],
-      "film_second_pass": false,
-      "universal_second_pass": false
-    },
-    "candidate_ids": [
-      3236,
-      3664,
-      3247,
-      3654,
-      3148,
-      3484,
-      2744,
-      3360,
-      3689,
-      3692,
-      3301,
-      3720,
-      3396,
-      3728,
-      2479,
-      3310,
-      3334,
-      3029,
-      1583,
-      3568,
-      3486,
-      1651,
-      759,
-      3926,
-      3882,
-      3553,
-      1188,
-      500,
-      3466,
-      4084,
-      4072,
-      3959,
-      583,
-      4189,
-      4076,
-      4170,
-      2896,
-      4169,
-      4048,
-      3444,
-      3958,
-      4166
-    ],
-    "offset": 42,
-    "selected_ids": [
-      3236,
-      3664,
-      3247,
-      3654,
-      3148,
-      3301,
-      3720,
-      3692,
-      3728,
-      1651,
-      759,
-      3926,
-      2479,
-      3310,
-      3334,
-      3029,
-      3486,
-      3882,
-      3553,
-      1188,
-      500,
-      4072,
-      3959,
-      4170,
-      583,
-      4189,
-      4169,
-      3958,
-      4166,
-      2896
-    ],
-    "selected_levels": {
-      "3236": "direct",
-      "3664": "direct",
-      "3247": "direct",
-      "3654": "direct",
-      "3148": "direct",
-      "3301": "direct",
-      "3720": "direct",
-      "3692": "conditional",
-      "3728": "direct",
-      "1651": "direct",
-      "759": "direct",
-      "3926": "direct",
-      "2479": "conditional",
-      "3310": "conditional",
-      "3334": "conditional",
-      "3029": "conditional",
-      "3486": "conditional",
-      "3882": "direct",
-      "3553": "direct",
-      "1188": "direct",
-      "500": "direct",
-      "4072": "direct",
-      "3959": "direct",
-      "4170": "direct",
-      "583": "conditional",
-      "4189": "conditional",
-      "4169": "direct",
-      "3958": "direct",
-      "4166": "direct",
-      "2896": "conditional"
-    },
-    "quality_prefilter": {
-      "examined": 3433,
-      "applicant_or_guard": 1610,
-      "sector": 1010,
-      "expired_or_unknown_deadline": 593,
-      "applicant_evidence_missing": 144,
-      "empty_text": 8,
-      "semantic_topic": 21,
-      "not_yet_open": 3,
-      "before_deduplication": 44,
-      "duplicate_programmes": 2,
-      "after_prefilter": 42
-    },
-    "ai_reviewed": 42,
-    "ai_rejected": {
-      "3484": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "2744": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "3360": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "3689": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "3396": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "1583": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "3568": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "3466": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "4084": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "4076": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "4048": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "3444": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      }
     }
   }
 }
