@@ -4291,7 +4291,7 @@
       3958,
       4166
     ],
-    "offset": 36,
+    "offset": 42,
     "selected_ids": [
       3236,
       3664,
@@ -4318,7 +4318,11 @@
       3959,
       4170,
       583,
-      4189
+      4189,
+      4169,
+      3958,
+      4166,
+      2896
     ],
     "selected_levels": {
       "3236": "direct",
@@ -4346,7 +4350,11 @@
       "3959": "direct",
       "4170": "direct",
       "583": "conditional",
-      "4189": "conditional"
+      "4189": "conditional",
+      "4169": "direct",
+      "3958": "direct",
+      "4166": "direct",
+      "2896": "conditional"
     },
     "quality_prefilter": {
       "examined": 3433,
@@ -4361,7 +4369,7 @@
       "duplicate_programmes": 2,
       "after_prefilter": 42
     },
-    "ai_reviewed": 36,
+    "ai_reviewed": 42,
     "ai_rejected": {
       "3484": {
         "code": "not_selected_by_ai",
@@ -4409,6 +4417,16 @@
         "second_pass": false
       },
       "4076": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "4048": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "3444": {
         "code": "not_selected_by_ai",
         "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
         "second_pass": false
