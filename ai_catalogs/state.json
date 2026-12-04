@@ -2105,26 +2105,6 @@
   ],
   "no_results": [
     {
-      "id": 272838877,
-      "topic": "Встановлення оранжереї, пасіки; для некомерційних організацій; сфери: Сільське господарство; у Дніпропетровській області",
-      "reason": "no_candidate",
-      "engine_version": 6,
-      "checked_on": "2026-10-20",
-      "status": "published",
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "agriculture"
-        ],
-        "custom_sector": "",
-        "geo": "region",
-        "region": "dnipro",
-        "detail": "Встановлення оранжереї, пасіки"
-      },
-      "published_on": "2026-10-20",
-      "channel_url": "https://t.me/ngo_grants/3355"
-    },
-    {
       "id": 272839046,
       "topic": "Соціальні послуги для людей похилого віку та осіб з інвалідністю; для некомерційних організацій; сфери: Соціальна та гуманітарна сфера; в Україні",
       "reason": "no_candidate",
@@ -4201,6 +4181,198 @@
         }
       },
       "navigation_status": "linked"
+    },
+    "2330840438600727": {
+      "fingerprint": "90ca76250c77d7aab5e48b79038fdc534cd0c9d2821c3d48c9cac1c56a8a26a4",
+      "documents": [
+        {
+          "tier": "direct",
+          "path": "ai_catalogs/pdfs/ngo_grants_v59_order_2330840438600727_direct.pdf",
+          "caption": "📚 ПІДТВЕРДЖЕНІ ГРАНТИ: творчі ідеї\n\n🤖 Добірку підготовлено з дописів @ngo_grants.\n📌 Запит: творчі ідеї\n👥 Заявник: Фізична особа\n🌍 Географія: Без географічних обмежень\n📄 Можливостей: 16 (прямі: 16; умовні: 0).\n🔗 У PDF — посилання на оригінальні дописи.\n⚠️ Умовна відповідність не гарантує права подання. Перевіряйте актуальні правила й дедлайни.\n\n🤖 Знайти гранти: https://t.me/ngogratsAI_bot?startapp=ngo_grants\n\n❤️ Якщо наші матеріали корисні для вас, підтримайте розвиток NGO Grants.\nhttps://donatello.to/NGO_Grants",
+          "status": "sending",
+          "message_id": null,
+          "started_at": "2026-12-04T22:01:06.094974+00:00"
+        },
+        {
+          "tier": "conditional",
+          "path": "ai_catalogs/pdfs/ngo_grants_v59_order_2330840438600727_conditional.pdf",
+          "caption": "📚 УМОВНІ МОЖЛИВОСТІ — ПОТРІБНА ПЕРЕВІРКА: творчі ідеї\n\n🤖 Добірку підготовлено з дописів @ngo_grants.\n📌 Запит: творчі ідеї\n👥 Заявник: Фізична особа\n🌍 Географія: Без географічних обмежень\n📄 Можливостей: 13 (прямі: 0; умовні: 13).\n🔗 У PDF — посилання на оригінальні дописи.\n⚠️ Умовна відповідність не гарантує права подання. Перевіряйте актуальні правила й дедлайни.\n\n🤖 Знайти гранти: https://t.me/ngogratsAI_bot?startapp=ngo_grants\n\n❤️ Якщо наші матеріали корисні для вас, підтримайте розвиток NGO Grants.\nhttps://donatello.to/NGO_Grants",
+          "status": "prepared",
+          "message_id": null
+        }
+      ],
+      "metadata": {
+        "title": "творчі ідеї",
+        "query": "творчі ідеї; для фізичних осіб; сфери: Культура та мистецтво",
+        "facets": {
+          "audience": "individual",
+          "sectors": [
+            "culture"
+          ],
+          "custom_sector": "",
+          "geo": "all",
+          "region": "",
+          "detail": "творчі ідеї",
+          "applicant_role": "either",
+          "funding_format": "any"
+        },
+        "quality_diagnostics": {
+          "prefilter": {
+            "examined": 3433,
+            "applicant_or_guard": 1610,
+            "sector": 1010,
+            "expired_or_unknown_deadline": 593,
+            "applicant_evidence_missing": 144,
+            "empty_text": 8,
+            "semantic_topic": 21,
+            "not_yet_open": 3,
+            "before_deduplication": 44,
+            "duplicate_programmes": 2,
+            "after_prefilter": 42
+          },
+          "initial_candidates": 42,
+          "ai_reviewed": 42,
+          "ai_selected": 30,
+          "ai_rejected_count": 12,
+          "ai_rejected_audit": {
+            "3484": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "2744": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "3360": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "3689": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "3396": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "1583": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "3568": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "3466": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "4084": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "4076": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "4048": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "3444": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            }
+          },
+          "post_review_valid": 29,
+          "discarded_after_review": 1,
+          "final_direct": 16,
+          "final_conditional": 13
+        },
+        "post_ids": [
+          3236,
+          3926,
+          3553,
+          4169,
+          3882,
+          1188,
+          3654,
+          3148,
+          3958,
+          3720,
+          3728,
+          3247,
+          3301,
+          1651,
+          759,
+          500,
+          4072,
+          4166,
+          4170,
+          3959,
+          2896,
+          583,
+          3692,
+          3334,
+          3310,
+          4189,
+          2479,
+          3029,
+          3486
+        ],
+        "valid_until": "2027-01-04",
+        "pdf_sha256": {
+          "direct": "0ffae640cc9df9a77c44774943732b333300728aeca8bf9c7383feaa3ef03524",
+          "conditional": "79810b711d1bbd327778b3cbeef40b18fb577405d08974bc8cf691c2d10115b9"
+        },
+        "deadlines_by_tier": {
+          "direct": [
+            "2026-12-09",
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-15",
+            "2026-12-21",
+            "2026-12-25",
+            "2026-12-28",
+            "2026-12-31",
+            "2026-12-31",
+            "2027-01-11",
+            "2027-01-31",
+            null,
+            null,
+            null
+          ],
+          "conditional": [
+            "2026-12-07",
+            "2027-01-18",
+            "2027-02-06",
+            "2027-04-10",
+            "2026-12-06",
+            "2026-12-18",
+            "2027-01-06",
+            "2027-01-08",
+            "2027-01-10",
+            "2027-01-11",
+            "2027-03-01",
+            "2027-04-30",
+            "2027-05-04"
+          ]
+        }
+      }
     }
   },
   "ai_review": {
