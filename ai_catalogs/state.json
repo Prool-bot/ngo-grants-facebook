@@ -2,27 +2,7 @@
   "schema_version": 1,
   "last_update_id": 272838698,
   "users_days": {},
-  "queue": [
-    {
-      "id": 2457982924409622,
-      "topic": "Гранти для ГО на адвокацію; для некомерційних організацій; сфери: Права людини, Відбудова та розвиток громад, Соціальна та гуманітарна сфера, Адвокація, інклюзивністб; у Кіровоградській області",
-      "requested_at": "2026-12-04T16:28:21.446Z",
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "rights",
-          "recovery",
-          "social"
-        ],
-        "custom_sector": "Адвокація, інклюзивністб",
-        "geo": "region",
-        "region": "kirovohrad",
-        "detail": "Гранти для ГО на адвокацію",
-        "applicant_role": "lead",
-        "funding_format": "any"
-      }
-    }
-  ],
+  "queue": [],
   "published": [
     {
       "id": 272838672,
@@ -2099,9 +2079,48 @@
         "applicant_role": "either",
         "funding_format": "any"
       }
+    },
+    {
+      "id": 2457982924409622,
+      "topic": "Гранти для ГО на адвокацію; для некомерційних організацій; сфери: Права людини, Відбудова та розвиток громад, Соціальна та гуманітарна сфера, Адвокація, інклюзивністб; у Кіровоградській області",
+      "title": "Гранти для ГО на адвокацію — Кіровоградська область",
+      "channel_url": "https://t.me/ngo_grants/4417",
+      "channel_urls": [
+        "https://t.me/ngo_grants/4417"
+      ],
+      "channel_tiers": [
+        "conditional"
+      ],
+      "pdf": "ai_catalogs/pdfs/ngo_grants_v59_order_2457982924409622_conditional.pdf",
+      "pdfs": [
+        "ai_catalogs/pdfs/ngo_grants_v59_order_2457982924409622_conditional.pdf"
+      ],
+      "post_ids": [
+        4143,
+        211,
+        3715,
+        2712
+      ],
+      "published_on": "2026-12-05",
+      "valid_until": "2027-01-04",
+      "v59_document_count": 1,
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "rights",
+          "recovery",
+          "social"
+        ],
+        "custom_sector": "Адвокація, інклюзивністб",
+        "geo": "region",
+        "region": "kirovohrad",
+        "detail": "Гранти для ГО на адвокацію",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      }
     }
   ],
-  "last_post_at": "2026-12-04T22:01:00.308575+00:00",
+  "last_post_at": "2026-12-05T00:01:01.660594+00:00",
   "bot_profile_version": 1,
   "gateway_seen_ids": [
     272838699,
@@ -4498,106 +4517,5 @@
         }
       }
     }
-  },
-  "ai_review": {
-    "request_id": 2457982924409622,
-    "title": "Гранти для ГО на адвокацію — Кіровоградська область",
-    "keywords": {
-      "title": "Гранти для ГО на адвокацію — Кіровоградська область",
-      "subject": "Гранти для ГО на адвокацію",
-      "source_query": "Гранти для ГО на адвокацію",
-      "activity": "Гранти для ГО на адвокацію",
-      "applicant": "Некомерційна організація",
-      "requirements": [
-        "статус громадської організації",
-        "Тип заявника (обов’язково): Некомерційна організація",
-        "Сфери (будь-яка обрана): права людини, відбудова та розвиток громад, соціальна та гуманітарна сфера, Адвокація, інклюзивністб",
-        "Географія (обов’язково): Кіровоградська область"
-      ],
-      "query_anchors": [
-        "адвок"
-      ],
-      "semantic_terms": [
-        "advoc",
-        "publi",
-        "polic",
-        "legal",
-        "influ",
-        "socia",
-        "адвок",
-        "політ",
-        "захис",
-        "інтер"
-      ],
-      "topic_groups": [
-        [
-          "адвок"
-        ]
-      ],
-      "topic_synonyms": [
-        [
-          "адвокація",
-          "просування інтересів"
-        ]
-      ],
-      "region_root": "",
-      "audience": "any",
-      "regional_focus": false,
-      "applicant_required": false,
-      "applicant_only": false,
-      "applicant_phrases": [],
-      "version": 16,
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "rights",
-          "recovery",
-          "social"
-        ],
-        "custom_sector": "Адвокація, інклюзивністб",
-        "geo": "region",
-        "region": "kirovohrad",
-        "detail": "Гранти для ГО на адвокацію",
-        "applicant_role": "lead",
-        "funding_format": "any"
-      },
-      "clarification_questions": [],
-      "film_second_pass": false,
-      "universal_second_pass": false
-    },
-    "candidate_ids": [
-      4143,
-      211,
-      3715,
-      2712
-    ],
-    "offset": 4,
-    "selected_ids": [
-      4143,
-      211,
-      3715,
-      2712
-    ],
-    "selected_levels": {
-      "4143": "conditional",
-      "211": "conditional",
-      "3715": "conditional",
-      "2712": "conditional"
-    },
-    "quality_prefilter": {
-      "examined": 3463,
-      "applicant_or_guard": 317,
-      "geography": 2901,
-      "sector": 64,
-      "expired_or_unknown_deadline": 146,
-      "empty_text": 8,
-      "semantic_topic": 12,
-      "not_yet_open": 3,
-      "applicant_evidence_missing": 8,
-      "before_deduplication": 4,
-      "duplicate_programmes": 0,
-      "after_prefilter": 4
-    },
-    "ai_reviewed": 4
   }
 }
