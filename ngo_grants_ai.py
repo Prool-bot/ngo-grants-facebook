@@ -35,6 +35,7 @@ from zoneinfo import ZoneInfo
 from catalog_request_integrity import applicant_parameter_conflict
 from catalog_universal_second_pass import broader_funded_activity_evidence
 from catalog_documentary_precision import documentary_film_support
+from catalog_topic_funding_fit import project_activity_fit, explicit_grant_request
 from catalog_film_second_pass import broader_film_funding_evidence
 from catalog_grant_only_gate import grant_only_eligible
 from catalog_guard_v57 import quality_status, clarification_questions, applicant_evidence
@@ -141,7 +142,7 @@ MIN_GAP_HOURS = 2
 # Review every candidate over successive scheduled runs to preserve free AI credits.
 AI_REVIEW_BATCH_SIZE = 12
 AI_REVIEW_BATCHES_PER_RUN = 3
-SEARCH_ENGINE_VERSION = 16  # Per-request quality telemetry and broad-service conditional review
+SEARCH_ENGINE_VERSION = 17  # Per-request quality telemetry and broad-service conditional review
 # Public status messages are independent of the 3-PDF/day quota.
 MAX_NO_RESULTS_PER_DAY = 3
 NO_RESULTS_REPEAT_DAYS = 7
@@ -1970,8 +1971,8 @@ def _catalog_caption(title: str, query: str, facets: dict | None,
         items.append('🌍 Географія: ' + geography)
     items.extend([f'📄 Можливостей: {total} (прямі: {direct}; умовні: {conditional}).',
                   '🔗 У PDF — посилання на оригінальні дописи.',
-                  '⚠️ Умовна відповідність не гарантує права подання. '
-                  'Перевіряйте актуальні правила й дедлайни.',
+                  '⚠️ Добірка створена за архівними дописами. '
+                  'Перевіряйте чинні правила, тип підтримки та дедлайни.',
                   '', order_link_line()])
     caption = '\n'.join(items).strip()
     if len(caption) > 1000:
@@ -2330,6 +2331,10 @@ def rank_posts(rows: list[dict], query: str, keywords: list[str] | dict,
         if documentary_request(narrow) and not documentary_film_support(content):
             qa['documentary_film_scope'] += 1
             continue
+        funded_topic_fit, funded_topic_reason = project_activity_fit(content, facets)
+        if funded_topic_fit == 'reject':
+            qa['funded_topic_mismatch'] += 1
+            continue
         film_broader = bool(
             film_second_pass and (film_request(narrow) or documentary_request(narrow))
             and broader_film_funding_evidence(content))
@@ -2478,6 +2483,11 @@ def rank_posts(rows: list[dict], query: str, keywords: list[str] | dict,
                 'Ширша програма фінансування суміжної діяльності: '
                 'допустимість конкретного проєкту потрібно підтвердити '
                 'за офіційними умовами.')
+        item['_funded_topic_fit'] = funded_topic_fit
+        if funded_topic_fit == 'conditional' and funded_topic_reason:
+            earlier = str(item.get('_conditional_reason') or '').strip()
+            item['_conditional_reason'] = ' '.join(
+                x for x in (earlier, funded_topic_reason) if x)
         if film_broader:
             item['_conditional_reason'] = (
                 'Ширша аудіовізуальна програма: фінансування саме '
@@ -2841,6 +2851,16 @@ def ai_classify(query: str, ranked: list[dict]) -> dict[int, str]:
         'медичних послуг, і немає обмеження, що виключає запитану послугу, '
         'допускай тільки CONDITIONAL: вузький тип MHPSS ще НЕ підтверджений. '
         'Не вважай загальний сектор, назву донора або хештег доказом. '
+        'У запиті на АДВОКАЦІЮ потрібне підтвердження фінансування '
+        'адвокаційних кампаній, громадського нагляду або впливу на політики. '
+        'Екстрена допомога правозахисникам і формування пулу партнерів '
+        'НЕ є грантами на адвокаційний проєкт. '
+        'Якщо запит уточнює молодіжні ініціативи, загальна програма '
+        'інституційного фінансування без підтвердженої молодіжної мети '
+        'не може бути DIRECT; за можливості подання тільки CONDITIONAL. '
+        'Класифікуй підтримку окремо від тематичної відповідності: '
+        'резиденція, премія, платний open call, рекламний кредит і '
+        'пошук партнерів НЕ є грошовими грантами. '
         'REJECT: згадується лише цільова група без відповідної фінансованої '
         'діяльності; згадується психологія лише як приклад дослідницької '
         'теми; премія/стипендія фізособі замість проєкту ГО; допомога '
@@ -2878,6 +2898,8 @@ def ai_classify(query: str, ranked: list[dict]) -> dict[int, str]:
                 'activity_with_broader_population': bool(row.get('_relaxed_subject')),
                 'broader_audiovisual_second_pass': bool(row.get('_film_second_pass')),
                 'broader_funded_activity_second_pass': bool(row.get('_universal_second_pass')),
+                'funded_topic_fit': row.get('_funded_topic_fit', 'direct'),
+                'support_mechanism': funding_profile(row.get('text') or '')[0],
                 'deadline': row.get('_deadline') or 'постійно',
                 'deadline_note': row.get('_deadline_note') or '',
             })
@@ -2912,6 +2934,15 @@ def ai_classify(query: str, ranked: list[dict]) -> dict[int, str]:
                 if (documentary_request(specific) and
                         not documentary_film_support(row.get('text') or '')):
                     continue
+                funded_fit, _ = project_activity_fit(
+                    row.get('text') or '', facets)
+                if funded_fit == 'reject':
+                    continue
+                support_kind = funding_profile(row.get('text') or '')[0]
+                if (explicit_grant_request(facets) and support_kind in (
+                        'partnership_eoi', 'open_call', 'award',
+                        'scholarship', 'fellowship', 'residency')):
+                    continue
                 if (not strict_topic_match(specific, row.get('text') or '')
                         and not (row.get('_film_second_pass')
                                  and broader_film_funding_evidence(row.get('text') or ''))
@@ -2934,7 +2965,10 @@ def ai_classify(query: str, ranked: list[dict]) -> dict[int, str]:
                 positive = _funded_activity_text(row.get('text') or '')
                 target_explicit = (not beneficiaries or all(
                     _concept_hit(positive, SEARCH_CONCEPTS[k]) for k in beneficiaries))
-                if level == 'direct' and (row.get('_film_second_pass')
+                if level == 'direct' and (funded_fit == 'conditional'
+                                          or (explicit_grant_request(facets)
+                                              and support_kind == 'advertising_credit')
+                                          or row.get('_film_second_pass')
                                           or row.get('_universal_second_pass')
                                           or guard == 'conditional' or
                                           not row.get('_applicant_direct_evidence', True)
@@ -4909,7 +4943,7 @@ def make_one_catalog(state: dict, rows: list[dict], *, dry_run=False) -> bool:
                         f"{now.astimezone(KYIV).strftime('%Y%m%d')}_{entry['id']}")
         PDF_DIR.mkdir(parents=True, exist_ok=True)
         for tier, group, suffix in (
-                ("ПІДТВЕРДЖЕНІ ГРАНТИ", direct_rows, "direct"),
+                ("ПРЯМІ МОЖЛИВОСТІ — ПЕРЕВІРТЕ УМОВИ", direct_rows, "direct"),
                 ("УМОВНІ МОЖЛИВОСТІ — ПОТРІБНА ПЕРЕВІРКА",
                  conditional_rows, "conditional")):
             if not group:
@@ -4929,13 +4963,17 @@ def make_one_catalog(state: dict, rows: list[dict], *, dry_run=False) -> bool:
             picked, facets, as_of=now.astimezone(KYIV).date(), as_of_dt=now)
         quality_counts["final_direct"] = len(direct_rows)
         quality_counts["final_conditional"] = len(conditional_rows)
+        quality_counts["support_types_direct"] = dict(Counter(
+            row.get("_support_type") or "unknown" for row in direct_rows))
+        quality_counts["support_types_conditional"] = dict(Counter(
+            row.get("_support_type") or "unknown" for row in conditional_rows))
         if not direct_rows and not conditional_rows:
             outcome = mark_no_results(state, entry, 'none_verified')
             outcome["quality_diagnostics"] = quality_counts
             state["queue"].pop(0)
             state.pop("ai_review", None)
             return True
-        groups = [("direct", direct_rows, "ПІДТВЕРДЖЕНІ ГРАНТИ"),
+        groups = [("direct", direct_rows, "ПРЯМІ МОЖЛИВОСТІ — ПЕРЕВІРТЕ УМОВИ"),
                   ("conditional", conditional_rows,
                    "УМОВНІ МОЖЛИВОСТІ — ПОТРІБНА ПЕРЕВІРКА")]
         groups = [part for part in groups if part[1]]
