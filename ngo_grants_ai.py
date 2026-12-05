@@ -1972,7 +1972,7 @@ def _catalog_caption(title: str, query: str, facets: dict | None,
     items.extend([f'📄 Можливостей: {total} (прямі: {direct}; умовні: {conditional}).',
                   '🔗 У PDF — посилання на оригінальні дописи.',
                   '⚠️ Добірка створена за архівними дописами. '
-                  'Перевіряйте чинні правила, тип підтримки та дедлайни.',
+                  'Перевіряйте актуальні правила й дедлайни. Уточнюйте тип підтримки.',
                   '', order_link_line()])
     caption = '\n'.join(items).strip()
     if len(caption) > 1000:
