@@ -1,0 +1,33 @@
+name: NGO Grants — one-time approved thanks to catalog subscribers
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-catalog-thanks-20261205.yml'
+permissions:
+  contents: write
+concurrency:
+  group: ngo-grants-thanks-catalogs-20261205
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      NGO_GRANTS_AI_BOT_TOKEN: ${{ secrets.NGO_GRANTS_AI_BOT_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      NGO_CATALOG_THANKS_APPROVED: YES_PUBLISH_APPROVED_CATALOG_THANKS_20261205_ONCE
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm exact approved text and Telegram length, offline
+        run: |
+          python -m py_compile scripts/publish_catalog_thanks_20261205.py
+          PYTHONPATH=scripts python -c 'from publish_catalog_thanks_20261205 import payload; print("POST_UTF16="+str(len(payload()[1].encode("utf-16-le"))//2))'
+      - name: Post once, verify actual Telegram message, record receipt
+        run: python scripts/publish_catalog_thanks_20261205.py
