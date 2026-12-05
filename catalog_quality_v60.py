@@ -233,6 +233,19 @@ def funding_profile(post: str) -> tuple[str, str, tuple[str, ...]]:
         r"фінансуван\w*\s+(?:проєкт|проект)|"
         r"\b(?:usd|eur)\s*[\d,]+|[$€£]\s*[\d,.]+)",
         source[:2600]))
+    partner_eoi = bool(re.search(
+        r"(?:відбір\s+(?:потенційн\w*\s+)?партнер\w*|"
+        r"пошук\s+(?:потенційн\w*\s+)?партнер\w*|"
+        r"перелік\s+(?:потенційн\w*\s+)?(?:місцев\w*\s+)?партнер\w*|"
+        r"запрош\w*\s+.*?до\s+партнерств\w*|"
+        r"expression\s+of\s+interest|\beoi\b)", opening, re.I)) and bool(
+        re.search(r"не\s+(?:є\s+)?грантов\w*\s+конкурс\w*|"
+                  r"фінансуванн\w*\s+не\s+гарант\w*|"
+                  r"potential\s+partners|partnership\s+eoi", source, re.I))
+    advertising_credit = bool(re.search(
+        r"(?:google\s+ad\s+grants|рекламн\w*\s+кредит\w*|"
+        r"advertising\s+(?:grant|credit)|"
+        r"до\s+\$[\d,.]+\s+щомісяця\s+на\s+реклам\w*)", source[:2400], re.I))
     paid = bool(re.search(
         r"(?:внесок\s+за\s+(?:подач|поданн|участ)|"
         r"реєстраційн\w*\s+внесок|вартіст\w*\s+участ|"
@@ -242,20 +255,31 @@ def funding_profile(post: str) -> tuple[str, str, tuple[str, ...]]:
     warnings = []
     if paid:
         warnings.append("Участь або подання платні: перевірте суму внеску.")
-    if award:
+    if partner_eoi:
+        kind, label = "partnership_eoi", "Відбір партнерів / EOI, не грантовий конкурс"
+        warnings.append("Відбір партнерів не гарантує надання фінансування.")
+    elif advertising_credit:
+        kind, label = "advertising_credit", "Рекламний кредит (не грошовий грант)"
+        warnings.append("Кошти на рахунок організації не перераховуються.")
+    elif award:
         kind, label = "award", "Мистецька чи наукова премія / нагорода"
     elif fellowship:
         kind, label = "fellowship", "Стипендіальна / дослідницька програма (fellowship)"
+    elif residency:
+        # A residency stipend is part of the residency award package, not
+        # necessarily an independent scholarship for a degree.
+        kind, label = "residency", "Мистецька або професійна резиденція"
     elif scholarship:
         kind, label = "scholarship", "Стипендія на навчання чи дослідження"
-    elif residency:
-        kind, label = "residency", "Мистецька або професійна резиденція"
     elif grant:
         kind, label = "grant", "Грантова підтримка"
     elif exhibition:
-        kind, label = "open_call", "Виставка / конкурс / open call; грошовий грант не підтверджено"
-        if not explicit_cash:
-            warnings.append("Грошовий грант за умовами цього конкурсу не підтверджено.")
+        kind = "open_call"
+        label = ("Платна виставка / open call, грантове фінансування не підтверджено"
+                 if paid else
+                 "Виставка / конкурс / open call; грошовий грант не підтверджено")
+        # The fee in USD is NOT evidence of a cash prize or a project grant.
+        warnings.append("Грошовий грант за умовами цього конкурсу не підтверджено.")
     else:
         kind, label = "other", "Інша можливість; формат фінансування потребує перевірки"
     return kind, label, tuple(warnings)

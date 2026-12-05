@@ -9,6 +9,7 @@ from datetime import date, datetime
 from catalog_documentary_precision import documentary_film_support
 from catalog_grant_only_gate import grant_only_eligible
 from catalog_guard_v57 import quality_status
+from catalog_topic_funding_fit import project_activity_fit, explicit_grant_request
 from catalog_precision_guard import supports_explicit_open_applicants, same_grant_round
 from catalog_quality_v60 import (effective_entry_deadline, same_day_deadline_expired,
                                  qualification_warnings, opportunity_kind,
@@ -55,6 +56,9 @@ def partition_reviewed_rows(rows: list[dict], facets: dict | None,
         if facets is not None and not supports_explicit_open_applicants(
                 row.get("text") or "", facets.get("detail") or ""):
             continue
+        topic_fit, topic_explanation = project_activity_fit(row.get("text") or "", facets)
+        if topic_fit == "reject":
+            continue
         # Last-line safeguard: AI and candidate retrieval must not turn
         # archival/historical 'documents' into documentary film funding.
         if facets is not None:
@@ -84,6 +88,16 @@ def partition_reviewed_rows(rows: list[dict], facets: dict | None,
         row["_support_label"] = support_label
         if kind == "conference_cfp" and facets and facets.get("funding_format") == "grant_only":
             continue
+        # The user's explicit request for a grant cannot be satisfied by
+        # potential partnerships, a paid exhibition or a prize alone, even
+        # when the menu's broad funding_format is "any".
+        if explicit_grant_request(facets) and support_kind in (
+                "partnership_eoi", "open_call", "award", "scholarship",
+                "fellowship", "residency"):
+            continue
+        if facets and facets.get("funding_format") == "grant_only" and (
+                support_kind in ("partnership_eoi", "advertising_credit")):
+            continue
         # A funding-only request cannot receive an exhibition or paid open call
         # without affirmative project-grant evidence.
         if (facets and facets.get("funding_format") == "grant_only"
@@ -102,6 +116,20 @@ def partition_reviewed_rows(rows: list[dict], facets: dict | None,
             x for x in (previous_warning, information) if x)
         mandatory_partner = institutional_application_dependency(row.get("text") or "")
         source_missing = missing_actionable_source(row.get("text") or "")
+        # Grant-shaped noncash benefits and broad programmes that merely
+        # *might* allow a specific project must not be called a direct match.
+        noncash_grant_request = (explicit_grant_request(facets)
+                                 and support_kind == "advertising_credit")
+        if topic_fit == "conditional" or noncash_grant_request:
+            level = "conditional"
+            prior = str(row.get("_conditional_reason") or "").strip()
+            detail = (
+                "Рекламний кредит замість грошового гранту; "
+                "не фінансує витрати на реалізацію проєкту."
+                if noncash_grant_request else topic_explanation)
+            if detail and detail not in prior:
+                row["_conditional_reason"] = " ".join(
+                    fragment for fragment in (prior, detail) if fragment)
         funding_unconfirmed = bool(
             facets and facets.get("funding_format") == "grant_only"
             and support_kind == "other"
