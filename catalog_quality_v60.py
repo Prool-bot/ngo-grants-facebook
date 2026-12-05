@@ -236,6 +236,8 @@ def funding_profile(post: str) -> tuple[str, str, tuple[str, ...]]:
     partner_eoi = bool(re.search(
         r"(?:відбір\s+(?:потенційн\w*\s+)?партнер\w*|"
         r"пошук\s+(?:потенційн\w*\s+)?партнер\w*|"
+        r"перелік\s+(?:потенційн\w*\s+)?(?:місцев\w*\s+)?партнер\w*|"
+        r"запрош\w*\s+.*?до\s+партнерств\w*|"
         r"expression\s+of\s+interest|\beoi\b)", opening, re.I)) and bool(
         re.search(r"не\s+(?:є\s+)?грантов\w*\s+конкурс\w*|"
                   r"фінансуванн\w*\s+не\s+гарант\w*|"
