@@ -265,10 +265,12 @@ def funding_profile(post: str) -> tuple[str, str, tuple[str, ...]]:
         kind, label = "award", "Мистецька чи наукова премія / нагорода"
     elif fellowship:
         kind, label = "fellowship", "Стипендіальна / дослідницька програма (fellowship)"
+    elif residency:
+        # A residency stipend is part of the residency award package, not
+        # necessarily an independent scholarship for a degree.
+        kind, label = "residency", "Мистецька або професійна резиденція"
     elif scholarship:
         kind, label = "scholarship", "Стипендія на навчання чи дослідження"
-    elif residency:
-        kind, label = "residency", "Мистецька або професійна резиденція"
     elif grant:
         kind, label = "grant", "Грантова підтримка"
     elif exhibition:
