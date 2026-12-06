@@ -2,7 +2,32 @@
   "schema_version": 1,
   "last_update_id": 272838698,
   "users_days": {},
-  "queue": [],
+  "queue": [
+    {
+      "id": 272839146,
+      "topic": "Грантові та інші можливості; для некомерційних організацій; сфери: Медицина, Інформаційні технології, Соціальна та гуманітарна сфера, Відбудова та розвиток громад, Сільське господарство, Медіа та журналістика, Права людини, Підприємництво та інноваці",
+      "requested_at": "2026-12-06T20:51:18.867Z",
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "medical",
+          "it",
+          "social",
+          "recovery",
+          "agriculture",
+          "media",
+          "rights",
+          "business"
+        ],
+        "custom_sector": "",
+        "geo": "all",
+        "region": "",
+        "detail": "",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      }
+    }
+  ],
   "published": [
     {
       "id": 272838672,
@@ -2152,6 +2177,7 @@
     272839103,
     272839106,
     272839109,
+    272839146,
     2272123185064121,
     2297633095639260,
     2320830316557506,
@@ -4515,6 +4541,248 @@
             null
           ]
         }
+      }
+    }
+  },
+  "ai_review": {
+    "request_id": 272839146,
+    "title": "медицина, інформаційні технології, соціальна та гуманітарна сфера, відбудова та розвиток громад, сільське господарство, медіа та…",
+    "keywords": {
+      "version": 17,
+      "title": "медицина, інформаційні технології, соціальна та гуманітарна сфера, відбудова та розвиток громад, сільське господарство, медіа та…",
+      "subject": "медицина, інформаційні технології, соціальна та гуманітарна сфера, відбудова та розвиток громад, сільське господарство, медіа та журналістика, права людини, підприємництво та інновації",
+      "activity": "медицина, інформаційні технології, соціальна та гуманітарна сфера, відбудова та розвиток громад, сільське господарство, медіа та журналістика, права людини, підприємництво та інновації",
+      "applicant": "Некомерційна організація",
+      "requirements": [
+        "Тип заявника (обов’язково): Некомерційна організація",
+        "Сфери (будь-яка обрана): медицина, інформаційні технології, соціальна та гуманітарна сфера, відбудова та розвиток громад, сільське господарство, медіа та журналістика, права людини, підприємництво та інновації",
+        "Географія (обов’язково): усі регіони"
+      ],
+      "topic_groups": [],
+      "topic_synonyms": [],
+      "semantic_terms": [],
+      "query_anchors": [],
+      "audience": "any",
+      "region_root": "",
+      "regional_focus": false,
+      "applicant_required": false,
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "medical",
+          "it",
+          "social",
+          "recovery",
+          "agriculture",
+          "media",
+          "rights",
+          "business"
+        ],
+        "custom_sector": "",
+        "geo": "all",
+        "region": "",
+        "detail": "",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      },
+      "clarification_questions": [
+        {
+          "field": "detail",
+          "question": "Уточніть конкретний проєкт або діяльність (до 180 символів).",
+          "choices": []
+        }
+      ],
+      "source_query": "",
+      "film_second_pass": false,
+      "universal_second_pass": false
+    },
+    "candidate_ids": [
+      3180,
+      3862,
+      3182,
+      3119,
+      4014,
+      4093,
+      3179,
+      3446,
+      3448,
+      2243,
+      3303,
+      2337,
+      3484,
+      19,
+      3495,
+      1940,
+      2996,
+      3052,
+      3415,
+      3488,
+      2846,
+      3113,
+      2637,
+      3156,
+      338,
+      2650,
+      2507,
+      3381,
+      4142,
+      211,
+      4143,
+      2973,
+      3796,
+      2775,
+      4180,
+      3346,
+      3990,
+      3466,
+      3468,
+      3715,
+      2833,
+      259,
+      4190,
+      2883,
+      4205,
+      2363,
+      3080,
+      3660,
+      2712,
+      4211,
+      4383,
+      3897,
+      946,
+      2255,
+      1733,
+      1636,
+      1265,
+      623,
+      2424,
+      1672,
+      978,
+      1335,
+      4206,
+      945,
+      1765,
+      657,
+      1304,
+      981
+    ],
+    "offset": 36,
+    "selected_ids": [
+      3862,
+      3446,
+      2243,
+      3180,
+      3182,
+      3119,
+      4093,
+      3179,
+      3448,
+      2337,
+      19,
+      1940,
+      3484,
+      3415,
+      2846,
+      2637,
+      338,
+      2507,
+      3796,
+      4180,
+      3346,
+      2650,
+      3381,
+      4142,
+      211,
+      4143,
+      2775
+    ],
+    "selected_levels": {
+      "3862": "direct",
+      "3446": "direct",
+      "2243": "direct",
+      "3180": "conditional",
+      "3182": "conditional",
+      "3119": "conditional",
+      "4093": "conditional",
+      "3179": "conditional",
+      "3448": "conditional",
+      "2337": "conditional",
+      "19": "direct",
+      "1940": "direct",
+      "3484": "conditional",
+      "3415": "conditional",
+      "2846": "conditional",
+      "2637": "conditional",
+      "338": "direct",
+      "2507": "direct",
+      "3796": "direct",
+      "4180": "direct",
+      "3346": "direct",
+      "2650": "conditional",
+      "3381": "conditional",
+      "4142": "conditional",
+      "211": "conditional",
+      "4143": "conditional",
+      "2775": "conditional"
+    },
+    "quality_prefilter": {
+      "examined": 3490,
+      "applicant_or_guard": 2451,
+      "expired_or_unknown_deadline": 700,
+      "sector": 107,
+      "applicant_evidence_missing": 146,
+      "empty_text": 8,
+      "not_yet_open": 3,
+      "before_deduplication": 75,
+      "duplicate_programmes": 7,
+      "after_prefilter": 68
+    },
+    "ai_reviewed": 36,
+    "ai_rejected": {
+      "4014": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "3303": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "3495": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "2996": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "3052": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "3488": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "3113": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "3156": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "2973": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
       }
     }
   }
