@@ -4542,6 +4542,291 @@
           ]
         }
       }
+    },
+    "272839146": {
+      "fingerprint": "cca24c923043359bd7a958453d95b414010ba671d3c8f03b8f7a09c66dafd8cf",
+      "documents": [
+        {
+          "tier": "direct",
+          "path": "ai_catalogs/pdfs/ngo_grants_v59_order_272839146_direct.pdf",
+          "caption": "📚 ПРЯМІ МОЖЛИВОСТІ — ПЕРЕВІРТЕ УМОВИ: медицина, інформаційні технології, соціальна та гуманітарна сфера, відбудова та розвиток громад, сільське господарство, медіа та…\n\n🤖 Добірку підготовлено з дописів @ngo_grants.\n📌 Запит: Грантові та інші можливості; для некомерційних організацій; сфери: Медицина, Інформаційні технології, Соціальна та гуманітарна сфера, Відбудова та розвиток громад, Сільське господарство, Медіа та журналістика, Права людини, Підприємництво та інноваці\n👥 Заявник: Некомерційна організація\n🌍 Географія: Без географічних обмежень\n📄 Можливостей: 15 (прямі: 15; умовні: 0).\n🔗 У PDF — посилання на оригінальні дописи.\n⚠️ Добірка створена за архівними дописами. Перевіряйте актуальні правила й дедлайни. Уточнюйте тип підтримки.\n\n🤖 Знайти гранти: https://t.me/ngogratsAI_bot?startapp=ngo_grants\n\n❤️ Якщо наші матеріали корисні для вас, підтримайте розвиток NGO Grants.\nhttps://donatello.to/NGO_Grants",
+          "status": "sending",
+          "message_id": null,
+          "started_at": "2026-12-06T21:15:48.599244+00:00"
+        },
+        {
+          "tier": "conditional",
+          "path": "ai_catalogs/pdfs/ngo_grants_v59_order_272839146_conditional.pdf",
+          "caption": "📚 УМОВНІ МОЖЛИВОСТІ — ПОТРІБНА ПЕРЕВІРКА: медицина, інформаційні технології, соціальна та гуманітарна сфера, відбудова та розвиток громад, сільське господарство, медіа та…\n\n🤖 Добірку підготовлено з дописів @ngo_grants.\n📌 Запит: Грантові та інші можливості; для некомерційних організацій; сфери: Медицина, Інформаційні технології, Соціальна та гуманітарна сфера, Відбудова та розвиток громад, Сільське господарство, Медіа та журналістика, Права людини, Підприємництво та інноваці\n👥 Заявник: Некомерційна організація\n🌍 Географія: Без географічних обмежень\n📄 Можливостей: 33 (прямі: 0; умовні: 33).\n🔗 У PDF — посилання на оригінальні дописи.\n⚠️ Добірка створена за архівними дописами. Перевіряйте актуальні правила й дедлайни. Уточнюйте тип підтримки.\n\n🤖 Знайти гранти: https://t.me/ngogratsAI_bot?startapp=ngo_grants\n\n❤️ Якщо наші матеріали корисні для вас, підтримайте розвиток NGO Grants.\nhttps://donatello.to/NGO_Grants",
+          "status": "prepared",
+          "message_id": null
+        }
+      ],
+      "metadata": {
+        "title": "медицина, інформаційні технології, соціальна та гуманітарна сфера, відбудова та розвиток громад, сільське господарство, медіа та…",
+        "query": "Грантові та інші можливості; для некомерційних організацій; сфери: Медицина, Інформаційні технології, Соціальна та гуманітарна сфера, Відбудова та розвиток громад, Сільське господарство, Медіа та журналістика, Права людини, Підприємництво та інноваці",
+        "facets": {
+          "audience": "nonprofit",
+          "sectors": [
+            "medical",
+            "it",
+            "social",
+            "recovery",
+            "agriculture",
+            "media",
+            "rights",
+            "business"
+          ],
+          "custom_sector": "",
+          "geo": "all",
+          "region": "",
+          "detail": "",
+          "applicant_role": "lead",
+          "funding_format": "any"
+        },
+        "quality_diagnostics": {
+          "prefilter": {
+            "examined": 3490,
+            "applicant_or_guard": 2451,
+            "expired_or_unknown_deadline": 700,
+            "sector": 107,
+            "applicant_evidence_missing": 146,
+            "empty_text": 8,
+            "not_yet_open": 3,
+            "before_deduplication": 75,
+            "duplicate_programmes": 7,
+            "after_prefilter": 68
+          },
+          "initial_candidates": 68,
+          "ai_reviewed": 68,
+          "ai_selected": 48,
+          "ai_rejected_count": 20,
+          "ai_rejected_audit": {
+            "4014": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "3303": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "3495": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "2996": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "3052": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "3488": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "3113": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "3156": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "2973": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "3990": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "4205": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "4211": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "3897": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "946": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "2255": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "1636": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "1265": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "2424": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "1335": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "945": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            }
+          },
+          "post_review_valid": 48,
+          "discarded_after_review": 0,
+          "final_direct": 15,
+          "final_conditional": 33,
+          "support_types_direct": {
+            "grant": 13,
+            "other": 2
+          },
+          "support_types_conditional": {
+            "grant": 26,
+            "other": 6,
+            "partnership_eoi": 1
+          }
+        },
+        "post_ids": [
+          1940,
+          4180,
+          4383,
+          338,
+          3466,
+          3446,
+          3468,
+          3862,
+          2243,
+          19,
+          2507,
+          259,
+          2363,
+          3080,
+          2712,
+          3796,
+          3346,
+          3660,
+          4190,
+          1733,
+          1672,
+          4206,
+          4143,
+          4142,
+          2775,
+          211,
+          623,
+          3180,
+          3179,
+          3415,
+          3715,
+          3182,
+          3448,
+          3381,
+          2337,
+          3119,
+          3484,
+          2846,
+          981,
+          2637,
+          4093,
+          2650,
+          2833,
+          2883,
+          978,
+          1765,
+          657,
+          1304
+        ],
+        "valid_until": "2027-01-05",
+        "pdf_sha256": {
+          "direct": "1cba313a3d2319d83dead574dfaf35eb3c155b8e774da91003375476f7104758",
+          "conditional": "46589e0602070e86d5d190756d894fa7821a2ffd1767beef66acf622594bdbf2"
+        },
+        "deadlines_by_tier": {
+          "direct": [
+            "2026-12-15",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-31",
+            "2027-01-20",
+            "2027-02-04",
+            "2027-02-24",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "conditional": [
+            "2026-12-06",
+            "2026-12-14",
+            "2026-12-20",
+            "2027-02-28",
+            null,
+            null,
+            "2026-12-06",
+            "2026-12-10",
+            "2026-12-15",
+            "2026-12-15",
+            "2026-12-31",
+            "2026-12-31",
+            "2027-01-05",
+            "2027-01-13",
+            "2027-01-14",
+            "2027-01-29",
+            "2027-02-16",
+            "2027-02-24",
+            "2027-03-02",
+            "2027-03-30",
+            "2027-04-08",
+            "2027-04-22",
+            "2027-12-31",
+            "2027-12-31",
+            "2028-04-30",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      }
     }
   },
   "ai_review": {
@@ -4666,7 +4951,7 @@
       1304,
       981
     ],
-    "offset": 36,
+    "offset": 68,
     "selected_ids": [
       3862,
       3446,
@@ -4694,7 +4979,28 @@
       4142,
       211,
       4143,
-      2775
+      2775,
+      3466,
+      3468,
+      259,
+      4190,
+      2363,
+      3080,
+      3660,
+      3715,
+      2833,
+      2883,
+      2712,
+      4383,
+      1733,
+      1672,
+      623,
+      978,
+      4206,
+      1765,
+      657,
+      1304,
+      981
     ],
     "selected_levels": {
       "3862": "direct",
@@ -4723,7 +5029,28 @@
       "4142": "conditional",
       "211": "conditional",
       "4143": "conditional",
-      "2775": "conditional"
+      "2775": "conditional",
+      "3466": "direct",
+      "3468": "direct",
+      "259": "direct",
+      "4190": "direct",
+      "2363": "direct",
+      "3080": "direct",
+      "3660": "direct",
+      "3715": "conditional",
+      "2833": "conditional",
+      "2883": "conditional",
+      "2712": "direct",
+      "4383": "direct",
+      "1733": "direct",
+      "1672": "direct",
+      "623": "conditional",
+      "978": "conditional",
+      "4206": "conditional",
+      "1765": "conditional",
+      "657": "conditional",
+      "1304": "conditional",
+      "981": "conditional"
     },
     "quality_prefilter": {
       "examined": 3490,
@@ -4737,7 +5064,7 @@
       "duplicate_programmes": 7,
       "after_prefilter": 68
     },
-    "ai_reviewed": 36,
+    "ai_reviewed": 68,
     "ai_rejected": {
       "4014": {
         "code": "not_selected_by_ai",
@@ -4780,6 +5107,61 @@
         "second_pass": false
       },
       "2973": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "3990": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "4205": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "4211": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "3897": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "946": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "2255": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "1636": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "1265": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "2424": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "1335": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "945": {
         "code": "not_selected_by_ai",
         "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
         "second_pass": false
