@@ -71,6 +71,40 @@ class RollingDuplicates(unittest.TestCase):
         self.assertFalse(same_grant_round(c, d))
 
 
+class RealArchiveIncidentTests(unittest.TestCase):
+    """Verify the same public records that triggered the December 7 audit."""
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1] / "archive" / "telegram" / "months"
+        cls.posts = {}
+        for month in ("2025-12", "2026-04", "2026-06", "2026-08", "2026-09", "2026-10"):
+            items = json.loads((root / (month + ".json")).read_text("utf-8"))
+            cls.posts.update({int(item["id"]): item for item in items})
+
+    def source_row(self, ident: int):
+        p = self.posts[ident]
+        return dict(p, _title=p["text"].splitlines()[0], _deadline=None, _rolling=True)
+
+    def test_real_draper_richards_kaplan_19_and_2833(self):
+        self.assertTrue(same_grant_round(self.source_row(19), self.source_row(2833)))
+
+    def test_real_civicus_259_and_657(self):
+        self.assertTrue(same_grant_round(self.source_row(259), self.source_row(657)))
+
+    def test_real_wphf_short_term_211_and_1672(self):
+        a, b = self.source_row(211), self.source_row(1672)
+        a["_deadline"] = "2026-12-31"
+        self.assertTrue(same_grant_round(a, b))
+
+    def test_real_upf4_first_entry_stage(self):
+        p = self.posts[3119]["text"]
+        self.assertEqual(date(2026, 12, 3), first_mandatory_stage_deadline(p))
+        self.assertEqual(date(2026, 12, 3), effective_entry_deadline(p, date(2027, 4, 8)))
+
+
 class EntryStageAndApplicantRole(unittest.TestCase):
     def test_upf4_required_quick_scan_date_range(self):
         text = """Ukraine Partnership Facility UPF4
