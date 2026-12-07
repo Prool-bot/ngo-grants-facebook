@@ -161,9 +161,35 @@ def topic_supported(post: str, facets: dict) -> bool:
     return True
 
 
+def lead_applicant_category_conflict(post: str, facets: dict) -> bool:
+    """Explicitly designated company-only lead cannot be an NGO lead.
+
+    Examine the role statement itself, not mentions of companies elsewhere
+    in partner, funding or beneficiary sections.
+    """
+    if facets.get("applicant_role", "lead") != "lead":
+        return False
+    if facets.get("audience") != "nonprofit":
+        return False
+    for line in str(post or "").splitlines():
+        if not re.search(
+            r"(?:головн\\w*\\s+(?:заявник\\w*|партнер\\w*|аплікант\\w*)|"
+            r"lead\\s+applicant|lead\\s+partner|coordinat(?:or|ing)\\s+"
+            r"(?:applicant|organisation|organization))", line, re.I
+        ):
+            continue
+        role_statement = re.split(r"[;.!?]", line, maxsplit=1)[0]
+        if (_COMPANY.search(role_statement)
+                and not _NGO.search(role_statement)):
+            return True
+    return False
+
+
 def applicant_status(post: str, facets: dict) -> str:
     """Return direct / conditional / reject; unverifiable roles are rejected."""
     category = facets.get("audience", "all")
+    if lead_applicant_category_conflict(post, facets):
+        return "reject"
     if category == "all":
         return "direct"
     eligible = applicant_evidence(post)
