@@ -173,8 +173,8 @@ def lead_applicant_category_conflict(post: str, facets: dict) -> bool:
         return False
     for line in str(post or "").splitlines():
         if not re.search(
-            r"(?:головн\\w*\\s+(?:заявник\\w*|партнер\\w*|аплікант\\w*)|"
-            r"lead\\s+applicant|lead\\s+partner|coordinat(?:or|ing)\\s+"
+            r"(?:головн\w*\s+(?:заявник\w*|партнер\w*|аплікант\w*)|"
+            r"lead\s+applicant|lead\s+partner|coordinat(?:or|ing)\s+"
             r"(?:applicant|organisation|organization))", line, re.I
         ):
             continue
@@ -229,6 +229,14 @@ def applicant_status(post: str, facets: dict) -> str:
         r".{0,85}(?:не\s+допуска\w*|не\s+мож\w*|not\s+eligible|ineligible)",
         negative, re.I))
 
+    if category == "nonprofit" and not ngo and not no_ngo and facets.get("applicant_role", "lead") != "partner":
+        # An independent Ukrainian newsroom may be a nonprofit applicant,
+        # but its legal status must not be guessed from the word "редакція".
+        # Retain it solely as CONDITIONAL when the user selected media.
+        if ("media" in (facets.get("sectors") or [])
+                and re.search(r"незалежн\w*\s+(?:українськ\w*\s+)?(?:редакці\w*|медіа|змі)|"
+                              r"independent\s+(?:newsrooms?|media|editorial)", eligible, re.I)):
+            return "conditional"
     if category == "nonprofit":
         # "Legal entities and FOP" in a jobs/business programme does not
         # establish that NGOs may submit, even if the term is legally broad.
