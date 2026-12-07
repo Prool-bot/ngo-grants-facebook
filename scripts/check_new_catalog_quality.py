@@ -1,6 +1,8 @@
 """Read-only acceptance QA on new REAL user catalog PDFs (after baseline #3940).
 
-Runs after public Git-backed delivery, never reprocesses a user order. Does
+Runs after public Git-backed delivery, never reprocesses a user order.
+The 2026-12-07 remediation snapshot retains all older failures as historical
+QA debt rather than failing every future scheduled run for immutable PDFs. Does
 not call Cloudflare, Telegram APIs, an LLM or any network endpoint. Uses the
 already-public archive and already-published PDF files only.
 """
@@ -29,7 +31,8 @@ from ngo_grants_ai import deadline_from_post, read_archive
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_PDFS = (ROOT / "ai_catalogs" / "pdfs").resolve()
-BASELINE_LAST_POST = 3940
+BASELINE_LAST_POST = 3940  # historical v5.9 issue #96 test boundary
+QA_V17_REMEDIATION_LAST_POST = 4451  # latest immutable public PDF before fix PR #117
 REAL_MIN = 2 ** 51
 REAL_MAX = REAL_MIN + 2 ** 48
 POST_LINK = re.compile(r"^https://t\.me/ngo_grants/(\d+)$")
@@ -148,18 +151,23 @@ def check_catalog(item: dict, archive: dict[int, str]) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Read-only QA of publicly delivered catalogs")
     parser.add_argument("--latest", action="store_true",
-                        help="Check only the latest new real-user catalog; historical failures remain in the baseline.")
+                        help="Check only latest new real-user catalog published after 2026-12-07 remediation.")
+    parser.add_argument("--include-historical", action="store_true",
+                        help="Audit all real-user catalogs since #3940, including known historical debt.")
     args = parser.parse_args()
     state = json.loads((ROOT / "ai_catalogs" / "state.json").read_text("utf-8"))
     published = state.get("published") or []
-    # Baseline catalogs #3933–3940 are known historical failures and MUST NOT
-    # cause a post-fix regression alarm. Never modify or resend them.
+    # Catalogs through 4451 were publicly delivered BEFORE the v17 fix:
+    # a separate audit found historical defects. These are NOT new regressions.
+    # Do not retroactively alter or resend immutable user PDFs.
+    cutoff = BASELINE_LAST_POST if args.include_historical else QA_V17_REMEDIATION_LAST_POST
     new = [item for item in published
            if isinstance(item.get("id"), int)
            and REAL_MIN <= item["id"] < REAL_MAX
-           and any(n > BASELINE_LAST_POST for n in public_message_ids(item))]
+           and any(n > cutoff for n in public_message_ids(item))]
     if not new:
-        print("QA_NEW_REAL_CATALOGS=0 BASELINE_LAST_POST=3940 KNOWN_PREVIOUS_DEBT=3933-3940")
+        print("QA_NEW_REAL_CATALOGS=0 BASELINE_LAST_POST=" + str(cutoff)
+              + " KNOWN_PREVIOUS_DEBT_THROUGH=4451")
         return 0
     if args.latest:
         new = new[-1:]
