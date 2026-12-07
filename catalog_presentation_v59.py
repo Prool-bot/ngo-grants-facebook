@@ -156,7 +156,7 @@ def partition_reviewed_rows(rows: list[dict], facets: dict | None,
                 specialization_required,
                 ("Формат підтримки/фінансування не встановлено.")
                 if funding_unconfirmed else "",
-                ("Недостатньо першоджерел для перевірки умов заявки; "
+                ("Недостатньо першоджерел або дієвого посилання для перевірки умов заявки; "
                  "перевірте офіційні правила організатора.")
                 if source_missing else "",
             ]
