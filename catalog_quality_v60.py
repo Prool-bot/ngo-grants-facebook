@@ -237,7 +237,8 @@ def funding_profile(post: str) -> tuple[str, str, tuple[str, ...]]:
     residency = bool(re.search(r"residen(?:cy|cies)|резиденці\w*", opening))
     exhibition = bool(re.search(
         r"\bopen call\b|виставк\w*|експозиці\w*|артбук|"
-        r"галере\w*|фестивал\w*", opening))
+        r"галере\w*|фестивал\w*|"
+        r"конкурс\w*\s+для\s+(?:художник\w*|митц\w*|artist\w*)", opening))
     explicit_cash = bool(re.search(
         r"(?:\bgrant\b|мікрогрант\w*|грошов\w*\s+грант|"
         r"фінансуван\w*\s+(?:проєкт|проект)|"
@@ -325,7 +326,7 @@ def consortium_application_dependency(post: str, facets: dict | None) -> str:
         if not re.search(r"консорціум\w*|consorti(?:um|a)|"
                          r"міжнародн\w*\s+партнерств\w*", line, re.I):
             continue
-        if re.search(r"(?:обов.язков\w*|потрібн\w*|необхідн\w*|"
+        if re.search(r"(?:обов.язков\w*|потріб\w*|необхідн\w*|"
                      r"щонайменше|мінімум|не\s+менше|від\s+[2-9]\s+"
                      r"організаці\w*|must|required|mandatory|at\s+least|"
                      r"minimum|[2-9]\s+(?:організаці\w*|partners?|entities|countries))", line, re.I):
@@ -351,7 +352,7 @@ def insufficient_archive_source(post: str) -> bool:
         return False
     urls = re.findall(r"https?://[^\s<>]+", text, re.I)
     if not urls:
-        return True
+        return False
     # A primary donor/application URL anywhere in the excerpt is actionable.
     aggregator_hosts = ("gurt.org.ua", "chaszmin.com.ua", "fundsforngos.org",
                         "www2.fundsforngos.org", "grantmarket.ua", "prostir.ua")
