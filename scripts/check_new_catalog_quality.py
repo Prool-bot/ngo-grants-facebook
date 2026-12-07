@@ -6,6 +6,7 @@ already-public archive and already-published PDF files only.
 """
 from __future__ import annotations
 from collections import Counter
+import argparse
 from datetime import date
 import json
 from pathlib import Path
@@ -17,9 +18,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pypdf import PdfReader
 
 from catalog_precision_guard import same_grant_round
+from catalog_guard_v57 import quality_status
 from catalog_quality_v60 import (
     effective_entry_deadline, first_mandatory_stage_deadline,
-    qualification_warnings, opportunity_kind,
+    qualification_warnings, opportunity_kind, funding_profile,
+    consortium_application_dependency, specialized_ngo_dependency,
+    insufficient_archive_source, missing_actionable_source,
 )
 from ngo_grants_ai import deadline_from_post, read_archive
 
@@ -106,6 +110,17 @@ def check_catalog(item: dict, archive: dict[int, str]) -> list[str]:
             # failing the entire catalogue audit on valid art opportunities.
             print("QA_INDIVIDUAL_QUALIFICATION_REVIEW=" + str(ident))
         kind, label = opportunity_kind(post)
+        if facets and quality_status(post, facets) == "reject":
+            errors.append(f"ineligible_applicant_or_lead_role:{ident}")
+        if ident in direct_ids:
+            if (consortium_application_dependency(post, facets)
+                    or specialized_ngo_dependency(post, facets)):
+                errors.append(f"unverified_organizational_requirement_in_direct:{ident}")
+            if funding_profile(post)[0] == "other":
+                errors.append(f"unverified_funding_format_in_direct:{ident}")
+            if (insufficient_archive_source(post)
+                    or missing_actionable_source(post)):
+                errors.append(f"insufficient_source_in_direct:{ident}")
         if kind == "conference_cfp" and facets.get("funding_format") == "grant_only":
             errors.append(f"unfunded_conference_in_grant_only:{ident}")
         if kind == "conference_cfp" and label not in "\n".join(all_text):
@@ -131,6 +146,10 @@ def check_catalog(item: dict, archive: dict[int, str]) -> list[str]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Read-only QA of publicly delivered catalogs")
+    parser.add_argument("--latest", action="store_true",
+                        help="Check only the latest new real-user catalog; historical failures remain in the baseline.")
+    args = parser.parse_args()
     state = json.loads((ROOT / "ai_catalogs" / "state.json").read_text("utf-8"))
     published = state.get("published") or []
     # Baseline catalogs #3933–3940 are known historical failures and MUST NOT
@@ -142,6 +161,8 @@ def main() -> int:
     if not new:
         print("QA_NEW_REAL_CATALOGS=0 BASELINE_LAST_POST=3940 KNOWN_PREVIOUS_DEBT=3933-3940")
         return 0
+    if args.latest:
+        new = new[-1:]
     archive = {int(p["id"]): str(p.get("text") or "") for p in read_archive()}
     problems = []
     for item in new:
