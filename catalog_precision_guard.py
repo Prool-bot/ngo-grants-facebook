@@ -295,11 +295,11 @@ def supports_explicit_open_applicants(post: str, detail: str) -> bool:
 def _rolling_text(post: str) -> bool:
     text = str(post or "")[:2500]
     return bool(re.search(
-        r"(?:rolling(?:\\s+basis)?|"
-        r"постійн(?:о|ий|ій|ій\\s+основі)|"
-        r"прийом\\s+заявок\\s+відбувається\\s+постійно|"
-        r"приймаються\\s+протягом\\s+року|"
-        r"фіксованого\\s+дедлайну\\s+немає)", text, re.I
+        r"(?:rolling(?:\s+basis)?|"
+        r"постійн(?:о|ий|ій|ій\s+основі)|"
+        r"прийом\s+заявок\s+відбувається\s+постійно|"
+        r"приймаються\s+протягом\s+року|"
+        r"фіксованого\s+дедлайну\s+немає)", text, re.I
     ))
 
 
@@ -307,11 +307,11 @@ def _call_amounts(post: str) -> set[int]:
     """Require actual substantial award amounts, never years or dates."""
     out: set[int] = set()
     for m in re.finditer(
-        r"(?:[$€£₴]\\s*)?(\\d{1,3}(?:[.,\\s]\\d{3})+|\\d{5,9})"
-        r"\\s*(?:дол(?:ар\\w*)?|usd|євр\\w*|eur)?",
+        r"(?:[$€£₴]\s*)?(\d{1,3}(?:[.,\s]\d{3})+|\d{5,9})"
+        r"\s*(?:дол(?:ар\w*)?|usd|євр\w*|eur)?",
         str(post or "")[:3000], re.I
     ):
-        digits = re.sub(r"\\D", "", m.group(1))
+        digits = re.sub(r"\D", "", m.group(1))
         if digits and int(digits) >= 5000:
             out.add(int(digits))
     return out
@@ -366,9 +366,9 @@ def _same_rolling_programme(a: dict, b: dict) -> bool:
         return True
     # Cross-language synonyms for short-term peace-process support.
     def short_term(t: str) -> bool:
-        return bool(re.search(r"short[- ]term|короткострок\\w*", t, re.I))
+        return bool(re.search(r"short[- ]term|короткострок\w*", t, re.I))
     def peace_process(t: str) -> bool:
-        return bool(re.search(r"мирн\\w*\\s+процес\\w*|peace\\s+process", t, re.I))
+        return bool(re.search(r"мирн\w*\s+процес\w*|peace\s+process", t, re.I))
     return bool(
         _shared_donor_acronyms(ta, tb)
         and short_term(ta) and short_term(tb)
