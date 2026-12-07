@@ -47,6 +47,16 @@ _INVITE_ONLY = re.compile(
 )
 
 
+_REQUIRED_PRELIM = re.compile(
+    r"(?:\bобов.язков\w*|\bmandatory\b|\brequired\b)"
+    r".{0,100}(?:попередн\w*\s+(?:поданн\w*|заяв\w*|оцінюванн\w*|"
+    r"скринінг\w*|етап\w*)|quick[ -]?scan)|"
+    r"(?:попередн\w*\s+(?:поданн\w*|заяв\w*|оцінюванн\w*|"
+    r"скринінг\w*|етап\w*)|quick[ -]?scan)"
+    r".{0,100}(?:\bобов.язков\w*|\bmandatory\b|\brequired\b)", re.I
+)
+
+
 def _dates(fragment: str) -> list[date]:
     values: set[date] = set()
     for m in _DATE_NUM.finditer(fragment):
@@ -79,7 +89,7 @@ def first_mandatory_stage_deadline(post: str) -> date | None:
     invitation = bool(_INVITE_ONLY.search(str(post or "")))
     candidates: list[date] = []
     for index, line in enumerate(lines):
-        stage_on_line = _STAGE.search(line)
+        stage_on_line = _STAGE.search(line) or _REQUIRED_PRELIM.search(line)
         # The heading may be just "ДЕДЛАЙН"; the next bullet then names
         # an obligatory pre-proposal. Never interpret invite-only FULL
         # proposal in the next bullet as an open application gateway.
@@ -296,6 +306,70 @@ def institutional_application_dependency(post: str) -> str:
                     r"має\s+виступити|необхідн\w*|обов.язков\w*|потрібн\w*|"
                     r"must|required|mandatory", context, re.I):
                 return "Потрібен обов'язковий інституційний PI або приймаюча установа."
+    return ""
+
+
+def consortium_application_dependency(post: str, facets: dict | None) -> str:
+    """Warn an unverified organization when a formal group application is compulsory.
+
+    A partner mention alone is not a consortium requirement. Do not reject
+    eligible coordinators: their actual consortium membership is unknown.
+    """
+    if not facets or facets.get("audience") not in ("nonprofit", "commercial", "institution", "municipal"):
+        return ""
+    text = str(post or "")
+    if re.search(r"необов.язков\w*.{0,90}(?:консорціум|партнерств)|"
+                 r"(?:consortium|partnership).{0,90}(?:optional|not required)", text, re.I):
+        return ""
+    for line in text.splitlines():
+        if not re.search(r"консорціум\w*|consorti(?:um|a)|"
+                         r"міжнародн\w*\s+партнерств\w*", line, re.I):
+            continue
+        if re.search(r"(?:обов.язков\w*|потрібн\w*|необхідн\w*|"
+                     r"щонайменше|мінімум|не\s+менше|від\s+[2-9]\s+"
+                     r"організаці\w*|must|required|mandatory|at\s+least|"
+                     r"minimum|[2-9]\s+(?:організаці\w*|partners?|entities|countries))", line, re.I):
+            return "Обов'язковий консорціум/партнерство; його склад і відповідність вимогам не підтверджені."
+    return ""
+
+
+def specialized_ngo_dependency(post: str, facets: dict | None) -> str:
+    """A generic NGO is not automatically an eligible independent newsroom."""
+    if not facets or facets.get("audience") != "nonprofit":
+        return ""
+    evidence = applicant_evidence(post)
+    if re.search(r"незалежн\w*\s+(?:українськ\w*\s+)?(?:редакці\w*|медіа|змі)|"
+                 r"(?:independent\s+(?:newsrooms?|media|journalis\w*|editorial))", evidence, re.I):
+        return "Подання передбачене для незалежних медіа/редакцій; профіль організації не підтверджений."
+    return ""
+
+
+def insufficient_archive_source(post: str) -> bool:
+    """A short aggregator excerpt is not enough to verify grant eligibility."""
+    text = str(post or "").strip()
+    if len(text) >= 600:
+        return False
+    urls = re.findall(r"https?://[^\s<>]+", text, re.I)
+    if not urls:
+        return True
+    # A primary donor/application URL anywhere in the excerpt is actionable.
+    aggregator_hosts = ("gurt.org.ua", "chaszmin.com.ua", "fundsforngos.org",
+                        "www2.fundsforngos.org", "grantmarket.ua", "prostir.ua")
+    for raw in urls:
+        from urllib.parse import urlsplit
+        host = (urlsplit(raw).hostname or "").casefold().removeprefix("www.")
+        if host and not any(host == name.removeprefix("www.") or host.endswith("." + name)
+                            for name in aggregator_hosts):
+            return False
+    return True
+
+
+def urgent_deadline_note(deadline: date | None, as_of: date) -> str:
+    """Date-only urgency; never invent a donor-local closing time."""
+    if deadline == as_of:
+        return "ТЕРМІНОВО: дедлайн сьогодні; перевірте точний час і часовий пояс організатора."
+    if deadline is not None and (deadline - as_of).days == 1:
+        return "УВАГА: дедлайн завтра; перевірте точний час і часовий пояс організатора."
     return ""
 
 
