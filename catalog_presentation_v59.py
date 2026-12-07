@@ -15,6 +15,10 @@ from catalog_quality_v60 import (effective_entry_deadline, same_day_deadline_exp
                                  qualification_warnings, opportunity_kind,
                                  funding_profile, open_for_new_applicants,
                                  institutional_application_dependency,
+                                 consortium_application_dependency,
+                                 specialized_ngo_dependency,
+                                 insufficient_archive_source,
+                                 urgent_deadline_note,
                                  missing_actionable_source)
 
 
@@ -50,6 +54,11 @@ def partition_reviewed_rows(rows: list[dict], facets: dict | None,
             continue
         if same_day_deadline_expired(row.get("text") or "", deadline, as_of_dt):
             continue
+        urgency = urgent_deadline_note(deadline, as_of)
+        if urgency:
+            previous_note = str(row.get("_deadline_note") or "").strip()
+            row["_deadline_note"] = " ".join(
+                part for part in (urgency, previous_note) if part)
         # The same programme must never appear in both direct and conditional PDFs.
         if any(same_grant_round(row, previous) for previous in accepted):
             continue
@@ -115,7 +124,10 @@ def partition_reviewed_rows(rows: list[dict], facets: dict | None,
         row["_funding_warning"] = " ".join(
             x for x in (previous_warning, information) if x)
         mandatory_partner = institutional_application_dependency(row.get("text") or "")
-        source_missing = missing_actionable_source(row.get("text") or "")
+        consortium_required = consortium_application_dependency(row.get("text") or "", facets)
+        specialization_required = specialized_ngo_dependency(row.get("text") or "", facets)
+        source_missing = (missing_actionable_source(row.get("text") or "")
+                          or insufficient_archive_source(row.get("text") or ""))
         # Grant-shaped noncash benefits and broad programmes that merely
         # *might* allow a specific project must not be called a direct match.
         noncash_grant_request = (explicit_grant_request(facets)
@@ -130,21 +142,22 @@ def partition_reviewed_rows(rows: list[dict], facets: dict | None,
             if detail and detail not in prior:
                 row["_conditional_reason"] = " ".join(
                     fragment for fragment in (prior, detail) if fragment)
-        funding_unconfirmed = bool(
-            facets and facets.get("funding_format") == "grant_only"
-            and support_kind == "other"
-        )
-        if (kind == "conference_cfp" or mandatory_partner
-                or source_missing or funding_unconfirmed):
+        # An unknown support mechanism may not be advertised as a direct
+        # match even if the broad menu accepts non-grant opportunities.
+        funding_unconfirmed = support_kind == "other"
+        if (kind == "conference_cfp" or mandatory_partner or consortium_required
+                or specialization_required or source_missing or funding_unconfirmed):
             level = "conditional"
             previous_reason = str(row.get("_conditional_reason") or "").strip()
             reasons = [
                 kind_label if kind == "conference_cfp" else "",
                 mandatory_partner,
-                ("Не підтверджено саме проєктне грантове фінансування.")
+                consortium_required,
+                specialization_required,
+                ("Формат підтримки/фінансування не встановлено.")
                 if funding_unconfirmed else "",
-                ("Не знайдено дієвого посилання на правила організатора; "
-                 "право подання не підтверджене першоджерелом.")
+                ("Недостатньо першоджерел для перевірки умов заявки; "
+                 "перевірте офіційні правила організатора.")
                 if source_missing else "",
             ]
             row["_conditional_reason"] = " ".join(
