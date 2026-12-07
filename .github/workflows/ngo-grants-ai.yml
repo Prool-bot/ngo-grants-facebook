@@ -83,6 +83,15 @@ jobs:
           NGO_GRANTS_V59_LIVE_DELIVERY: 'true'
         run: |
           python ngo_grants_ai.py --v59-reconcile-order "$RECONCILE_ORDER" --v59-reconcile-tier "$RECONCILE_TIER" --v59-reconcile-message "$RECONCILE_MESSAGE"
+      - name: Запам'ятати кількість уже опублікованих каталогів
+        if: inputs.dry_run_topic == '' && inputs.instant_bot_action != 'activate' && inputs.instant_bot_action != 'deactivate' && inputs.v59_reconcile_order == ''
+        run: |
+          python - <<'PY' >> "$GITHUB_ENV"
+          import json
+          with open("ai_catalogs/state.json", encoding="utf-8") as f:
+              state = json.load(f)
+          print("CATALOG_COUNT_BEFORE=" + str(len(state.get("published") or [])))
+          PY
       - name: Отримати запити та за дозволом опублікувати каталог
         if: inputs.dry_run_topic == '' && inputs.instant_bot_action != 'activate' && inputs.instant_bot_action != 'deactivate' && inputs.v59_reconcile_order == ''
         env:
@@ -126,4 +135,19 @@ jobs:
             python ngo_grants_ai.py --gateway-sync
           else
             echo 'Cloudflare gateway not yet configured; skip sync'
+          fi
+
+      # A push made by GITHUB_TOKEN does not trigger another GitHub Actions
+      # workflow. Audit this run explicitly, AFTER state/PDFs are committed.
+      # Do not alarm repeatedly about the last historical catalog if this
+      # scheduled execution has not published any new PDFs.
+      - name: Контроль якості кожного щойно опублікованого каталогу
+        if: always() && env.CATALOG_COUNT_BEFORE != '' && inputs.dry_run_topic == '' && inputs.instant_bot_action != 'activate' && inputs.instant_bot_action != 'deactivate' && inputs.v59_reconcile_order == ''
+        run: |
+          AFTER=$(python -c 'import json;print(len(json.load(open("ai_catalogs/state.json",encoding="utf-8")).get("published") or []))')
+          if [ "$AFTER" -gt "$CATALOG_COUNT_BEFORE" ]; then
+            echo "Новий каталог опубліковано: запускаємо перевірку саме останнього замовлення."
+            python scripts/check_new_catalog_quality.py --latest
+          else
+            echo "Нової публікації немає — історичні помилки не повторюємо як нові."
           fi
