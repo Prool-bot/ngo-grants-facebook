@@ -116,6 +116,11 @@ def same_grant_round(a: dict, b: dict) -> bool:
     """
     if _conflicting_horizon_topic_ids(a, b):
         return False
+    # Rolling calls may have no fixed deadline, or one repost may describe
+    # the end of an intake window. They need an additional programme identity
+    # test, not the fixed-round deadline equality gate.
+    if _same_rolling_programme(a, b):
+        return True
     deadline = a.get("_deadline")
     if not deadline or deadline != b.get("_deadline"):
         return False
@@ -284,4 +289,88 @@ def supports_explicit_open_applicants(post: str, detail: str) -> bool:
         ("informal" in requested and _INFORMAL.search(evidence)) or
         ("individual" in requested and _INDIVIDUAL.search(evidence)) or
         ("pupil" in requested and _SCHOOL_PUPIL.search(evidence))
+    )
+
+
+def _rolling_text(post: str) -> bool:
+    text = str(post or "")[:2500]
+    return bool(re.search(
+        r"(?:rolling(?:\s+basis)?|"
+        r"постійн(?:о|ий|ій|ій\s+основі)|"
+        r"прийом\s+заявок\s+відбувається\s+постійно|"
+        r"приймаються\s+протягом\s+року|"
+        r"фіксованого\s+дедлайну\s+немає)", text, re.I
+    ))
+
+
+def _call_amounts(post: str) -> set[int]:
+    """Require actual substantial award amounts, never years or dates."""
+    out: set[int] = set()
+    for m in re.finditer(
+        r"(?:[$€£₴]\s*)?(\d{1,3}(?:[.,\s]\d{3})+|\d{5,9})"
+        r"\s*(?:дол(?:ар\w*)?|usd|євр\w*|eur)?",
+        str(post or "")[:3000], re.I
+    ):
+        digits = re.sub(r"\D", "", m.group(1))
+        if digits and int(digits) >= 5000:
+            out.add(int(digits))
+    return out
+
+
+def _shared_official_host(a: dict, b: dict) -> bool:
+    def hosts(row: dict) -> set[str]:
+        values = row.get("canonical_urls") or row.get("urls") or []
+        out = set()
+        for value in values:
+            try:
+                host = urlsplit(str(value)).hostname or ""
+            except ValueError:
+                continue
+            host = host.casefold().removeprefix("www.")
+            if (host and not host.endswith("gurt.org.ua")
+                    and not host.endswith("chaszmin.com.ua")
+                    and not host.endswith("fundsforngos.org")):
+                out.add(host)
+        return out
+    return bool(hosts(a) & hosts(b))
+
+
+def _same_rolling_programme(a: dict, b: dict) -> bool:
+    """Recognize repeated continuous calls without collapsing donor programmes.
+
+    Evidence paths: distinctive named programme (CIVICUS Crisis Response
+    Fund); branded scheme + same amount + official host (DRK); or shared
+    acronym, exact amount and distinctive modality/topic (WPHF short-term).
+    Generic donor/year alone NEVER matches.
+    """
+    if not (_rolling_text(a.get("text")) and _rolling_text(b.get("text"))):
+        return False
+    da, db = a.get("_deadline"), b.get("_deadline")
+    if da and db and da != db:
+        return False
+    ta, tb = str(a.get("text") or ""), str(b.get("text") or "")
+    signatures = _named_programme_signatures(ta) & _named_programme_signatures(tb)
+    for signature in signatures:
+        words = set(signature)
+        # A distinctive call name containing a mechanism, not merely the
+        # parent foundation (which may issue several programmes).
+        if len(words) >= 3 and (words & {
+            "crisis", "response", "short", "emergency", "resilience",
+            "rapid", "peace", "advocacy", "seed", "strategic"
+        }):
+            return True
+    shared_amount = _call_amounts(ta) & _call_amounts(tb)
+    if not shared_amount:
+        return False
+    if signatures and _shared_official_host(a, b):
+        return True
+    # Cross-language synonyms for short-term peace-process support.
+    def short_term(t: str) -> bool:
+        return bool(re.search(r"short[- ]term|короткострок\w*", t, re.I))
+    def peace_process(t: str) -> bool:
+        return bool(re.search(r"мирн\w*\s+процес\w*|peace\s+process", t, re.I))
+    return bool(
+        _shared_donor_acronyms(ta, tb)
+        and short_term(ta) and short_term(tb)
+        and peace_process(ta) and peace_process(tb)
     )
