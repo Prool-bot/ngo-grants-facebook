@@ -2,7 +2,29 @@
   "schema_version": 1,
   "last_update_id": 272838698,
   "users_days": {},
-  "queue": [],
+  "queue": [
+    {
+      "id": 2401934427929560,
+      "topic": "Гранти для міжнародної спортивної організацію, яка розвиває спортивну мафію, проводить турніри та формує міжнародну спільноту; для усіх заявників; сфери: Соціальна та гуманітарна сфера, Культура та мистецтво, Освіта та наука, Підприємництво та іннова",
+      "requested_at": "2026-12-14T09:44:10.825Z",
+      "facets": {
+        "audience": "all",
+        "sectors": [
+          "social",
+          "culture",
+          "education",
+          "business",
+          "media"
+        ],
+        "custom_sector": "Федерація для розвитку гри в спортивну мафію",
+        "geo": "all",
+        "region": "",
+        "detail": "Гранти для міжнародної спортивної організацію, яка розвиває спортивну мафію, проводить турніри та формує міжнародну спільноту",
+        "applicant_role": "either",
+        "funding_format": "any"
+      }
+    }
+  ],
   "published": [
     {
       "id": 272838672,
@@ -2252,6 +2274,7 @@
     2343529905919942,
     2348844429150867,
     2380048343028433,
+    2401934427929560,
     2408218694398831,
     2433977516218212,
     2441230270304761,
@@ -4895,6 +4918,246 @@
         }
       },
       "navigation_status": "linked"
+    },
+    "2401934427929560": {
+      "fingerprint": "f4a41ea88eec455d84b42bcb36d918f9d4d996fb4c13b635575c9b532a398f86",
+      "documents": [
+        {
+          "tier": "conditional",
+          "path": "ai_catalogs/pdfs/ngo_grants_v59_order_2401934427929560_conditional.pdf",
+          "caption": "📚 УМОВНІ МОЖЛИВОСТІ — ПОТРІБНА ПЕРЕВІРКА: Гранти для міжнародної спортивної організацію, яка розвиває спортивну мафію, проводить турніри та формує міжнародну спільноту\n\n🤖 Добірку підготовлено з дописів @ngo_grants.\n📌 Запит: Гранти для міжнародної спортивної організацію, яка розвиває спортивну мафію, проводить турніри та формує міжнародну спільноту\n👥 Заявник: Усі категорії заявників\n🌍 Географія: Без географічних обмежень\n📄 Можливостей: 1 (прямі: 0; умовні: 1).\n🔗 У PDF — посилання на оригінальні дописи.\n⚠️ Добірка створена за архівними дописами. Перевіряйте актуальні правила й дедлайни. Уточнюйте тип підтримки.\n\n🤖 Знайти гранти: https://t.me/ngogratsAI_bot?startapp=ngo_grants\n\n❤️ Якщо наші матеріали корисні для вас, підтримайте розвиток NGO Grants.\nhttps://donatello.to/NGO_Grants",
+          "status": "sending",
+          "message_id": null,
+          "started_at": "2026-12-14T09:45:58.197235+00:00"
+        }
+      ],
+      "metadata": {
+        "title": "Гранти для міжнародної спортивної організацію, яка розвиває спортивну мафію, проводить турніри та формує міжнародну спільноту",
+        "query": "Гранти для міжнародної спортивної організацію, яка розвиває спортивну мафію, проводить турніри та формує міжнародну спільноту; для усіх заявників; сфери: Соціальна та гуманітарна сфера, Культура та мистецтво, Освіта та наука, Підприємництво та іннова",
+        "facets": {
+          "audience": "all",
+          "sectors": [
+            "social",
+            "culture",
+            "education",
+            "business",
+            "media"
+          ],
+          "custom_sector": "Федерація для розвитку гри в спортивну мафію",
+          "geo": "all",
+          "region": "",
+          "detail": "Гранти для міжнародної спортивної організацію, яка розвиває спортивну мафію, проводить турніри та формує міжнародну спільноту",
+          "applicant_role": "either",
+          "funding_format": "any"
+        },
+        "quality_diagnostics": {
+          "prefilter": {
+            "examined": 3625,
+            "semantic_topic": 308,
+            "expired_or_unknown_deadline": 2627,
+            "sector": 673,
+            "empty_text": 8,
+            "not_yet_open": 3,
+            "before_deduplication": 6,
+            "duplicate_programmes": 0,
+            "after_prefilter": 6
+          },
+          "initial_candidates": 6,
+          "ai_reviewed": 6,
+          "ai_selected": 1,
+          "ai_rejected_count": 5,
+          "ai_rejected_audit": {
+            "3659": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "3235": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "4190": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "569": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "4057": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            }
+          },
+          "post_review_valid": 1,
+          "discarded_after_review": 0,
+          "final_direct": 0,
+          "final_conditional": 1,
+          "support_types_direct": {},
+          "support_types_conditional": {
+            "grant": 1
+          }
+        },
+        "post_ids": [
+          4211
+        ],
+        "valid_until": "2027-01-19",
+        "pdf_sha256": {
+          "conditional": "6122967f9eb1fa3737fd81b2cd00dfe5444ceabf9a57587e05fc340476115400"
+        },
+        "deadlines_by_tier": {
+          "conditional": [
+            "2027-01-19"
+          ]
+        }
+      }
+    }
+  },
+  "ai_review": {
+    "request_id": 2401934427929560,
+    "title": "Гранти для міжнародної спортивної організацію, яка розвиває спортивну мафію, проводить турніри та формує міжнародну спільноту",
+    "keywords": {
+      "title": "Гранти для міжнародної спортивної організацію, яка розвиває спортивну мафію, проводить турніри та формує міжнародну спільноту",
+      "subject": "Гранти для міжнародної спортивної організацію, яка розвиває спортивну мафію, проводить турніри та формує міжнародну спільноту",
+      "source_query": "Гранти для міжнародної спортивної організацію, яка розвиває спортивну мафію, проводить турніри та формує міжнародну спільноту",
+      "activity": "Гранти для міжнародної спортивної організацію, яка розвиває спортивну мафію, проводить турніри та формує міжнародну спільноту",
+      "applicant": "Усі категорії заявників",
+      "requirements": [
+        "міжнародний статус організації",
+        "діяльність у сфері спортивної мафії",
+        "Тип заявника (обов’язково): Усі категорії заявників",
+        "Сфери (будь-яка обрана): соціальна та гуманітарна сфера, культура та мистецтво, освіта та наука, підприємництво та інновації, медіа та журналістика, Федерація для розвитку гри в спортивну мафію",
+        "Географія (обов’язково): усі регіони"
+      ],
+      "query_anchors": [
+        "спорт",
+        "яка",
+        "розви",
+        "мафію",
+        "прово",
+        "турні",
+        "форму",
+        "спіль"
+      ],
+      "semantic_terms": [
+        "спорт",
+        "мафі",
+        "tourn",
+        "mafia",
+        "game",
+        "sport",
+        "commu",
+        "турні",
+        "діяль"
+      ],
+      "topic_groups": [
+        [
+          "спорт"
+        ],
+        [
+          "яка",
+          "спорт",
+          "мафію"
+        ],
+        [
+          "прово",
+          "турні"
+        ],
+        [
+          "форму",
+          "спіль"
+        ]
+      ],
+      "topic_synonyms": [
+        [
+          "спортивна мафія",
+          "проведення турнірів"
+        ]
+      ],
+      "region_root": "",
+      "audience": "any",
+      "regional_focus": false,
+      "applicant_required": false,
+      "applicant_only": false,
+      "applicant_phrases": [],
+      "version": 17,
+      "facets": {
+        "audience": "all",
+        "sectors": [
+          "social",
+          "culture",
+          "education",
+          "business",
+          "media"
+        ],
+        "custom_sector": "Федерація для розвитку гри в спортивну мафію",
+        "geo": "all",
+        "region": "",
+        "detail": "Гранти для міжнародної спортивної організацію, яка розвиває спортивну мафію, проводить турніри та формує міжнародну спільноту",
+        "applicant_role": "either",
+        "funding_format": "any"
+      },
+      "clarification_questions": [],
+      "film_second_pass": false,
+      "universal_second_pass": false
+    },
+    "candidate_ids": [
+      3659,
+      4211,
+      3235,
+      4190,
+      569,
+      4057
+    ],
+    "offset": 6,
+    "selected_ids": [
+      4211
+    ],
+    "selected_levels": {
+      "4211": "conditional"
+    },
+    "quality_prefilter": {
+      "examined": 3625,
+      "semantic_topic": 308,
+      "expired_or_unknown_deadline": 2627,
+      "sector": 673,
+      "empty_text": 8,
+      "not_yet_open": 3,
+      "before_deduplication": 6,
+      "duplicate_programmes": 0,
+      "after_prefilter": 6
+    },
+    "ai_reviewed": 6,
+    "ai_rejected": {
+      "3659": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "3235": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "4190": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "569": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "4057": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      }
     }
   }
 }
