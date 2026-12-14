@@ -2,10 +2,10 @@
   "schema_version": 1,
   "channel": "ngo_grants",
   "channel_url": "https://t.me/ngo_grants",
-  "updated_at": "2026-12-14T05:44:20.221518+00:00",
+  "updated_at": "2026-12-14T19:30:15.766448+00:00",
   "last_full_sync": "2026-12-13T17:55:53.590871+00:00",
-  "message_count": 3625,
-  "last_message_id": 4604,
+  "message_count": 3642,
+  "last_message_id": 4624,
   "months": [
     {
       "month": "2025-12",
@@ -105,11 +105,11 @@
     },
     {
       "month": "2026-12",
-      "message_count": 269,
+      "message_count": 286,
       "json": "months/2026-12.json",
       "text": "months/2026-12.md",
       "first_id": 4291,
-      "last_id": 4604
+      "last_id": 4624
     }
   ]
 }
