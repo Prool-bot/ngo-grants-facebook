@@ -2,25 +2,7 @@
   "schema_version": 1,
   "last_update_id": 272838698,
   "users_days": {},
-  "queue": [
-    {
-      "id": 2267153164549887,
-      "topic": "громадські організації; для некомерційних організацій; сфери: Соціальна та гуманітарна сфера, Молодіжні гранти; в Україні",
-      "requested_at": "2026-12-15T14:42:12.322Z",
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "social"
-        ],
-        "custom_sector": "Молодіжні гранти",
-        "geo": "ukraine",
-        "region": "",
-        "detail": "громадські організації",
-        "applicant_role": "lead",
-        "funding_format": "any"
-      }
-    }
-  ],
+  "queue": [],
   "published": [
     {
       "id": 272838672,
@@ -2265,9 +2247,49 @@
         "applicant_role": "either",
         "funding_format": "any"
       }
+    },
+    {
+      "id": 2267153164549887,
+      "topic": "громадські організації; для некомерційних організацій; сфери: Соціальна та гуманітарна сфера, Молодіжні гранти; в Україні",
+      "title": "громадські організації — Україна",
+      "channel_url": "https://t.me/ngo_grants/4644",
+      "channel_urls": [
+        "https://t.me/ngo_grants/4644"
+      ],
+      "channel_tiers": [
+        "conditional"
+      ],
+      "pdf": "ai_catalogs/pdfs/ngo_grants_v59_order_2267153164549887_conditional.pdf",
+      "pdfs": [
+        "ai_catalogs/pdfs/ngo_grants_v59_order_2267153164549887_conditional.pdf"
+      ],
+      "post_ids": [
+        3660,
+        4524,
+        4603,
+        338,
+        3080,
+        1265,
+        1672
+      ],
+      "published_on": "2026-12-15",
+      "valid_until": "2027-01-14",
+      "v59_document_count": 1,
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "social"
+        ],
+        "custom_sector": "Молодіжні гранти",
+        "geo": "ukraine",
+        "region": "",
+        "detail": "громадські організації",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      }
     }
   ],
-  "last_post_at": "2026-12-14T09:45:43.492745+00:00",
+  "last_post_at": "2026-12-15T14:45:43.220486+00:00",
   "bot_profile_version": 1,
   "gateway_seen_ids": [
     272838699,
@@ -5162,142 +5184,6 @@
             null
           ]
         }
-      }
-    }
-  },
-  "ai_review": {
-    "request_id": 2267153164549887,
-    "title": "громадські організації — Україна",
-    "keywords": {
-      "title": "громадські організації — Україна",
-      "subject": "громадські організації",
-      "source_query": "громадські організації",
-      "activity": "громадські організації",
-      "applicant": "Некомерційна організація",
-      "requirements": [
-        "Тип заявника (обов’язково): Некомерційна організація",
-        "Сфери (будь-яка обрана): соціальна та гуманітарна сфера, Молодіжні гранти",
-        "Географія (обов’язково): Україна"
-      ],
-      "query_anchors": [
-        "гром"
-      ],
-      "semantic_terms": [
-        "civic",
-        "engag",
-        "commu",
-        "non",
-        "profi",
-        "activ",
-        "socia",
-        "advoc",
-        "civil",
-        "socie"
-      ],
-      "topic_groups": [],
-      "topic_synonyms": [],
-      "region_root": "",
-      "audience": "any",
-      "regional_focus": false,
-      "applicant_required": false,
-      "applicant_only": true,
-      "applicant_phrases": [],
-      "version": 17,
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "social"
-        ],
-        "custom_sector": "Молодіжні гранти",
-        "geo": "ukraine",
-        "region": "",
-        "detail": "громадські організації",
-        "applicant_role": "lead",
-        "funding_format": "any"
-      },
-      "clarification_questions": [],
-      "film_second_pass": false,
-      "universal_second_pass": false
-    },
-    "candidate_ids": [
-      4014,
-      4524,
-      3488,
-      338,
-      3428,
-      4190,
-      2363,
-      3080,
-      3660,
-      4616,
-      4603,
-      1265,
-      1672
-    ],
-    "offset": 13,
-    "selected_ids": [
-      3660,
-      4524,
-      338,
-      3080,
-      4603,
-      1265,
-      1672
-    ],
-    "selected_levels": {
-      "3660": "direct",
-      "4524": "conditional",
-      "338": "conditional",
-      "3080": "conditional",
-      "4603": "conditional",
-      "1265": "conditional",
-      "1672": "conditional"
-    },
-    "quality_prefilter": {
-      "examined": 3653,
-      "funded_topic_mismatch": 2336,
-      "expired_or_unknown_deadline": 161,
-      "applicant_or_guard": 735,
-      "sector": 196,
-      "applicant_evidence_missing": 27,
-      "geography": 174,
-      "empty_text": 8,
-      "not_yet_open": 3,
-      "before_deduplication": 13,
-      "duplicate_programmes": 0,
-      "after_prefilter": 13
-    },
-    "ai_reviewed": 13,
-    "ai_rejected": {
-      "4014": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "3488": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "3428": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "4190": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "2363": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "4616": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
       }
     }
   }
