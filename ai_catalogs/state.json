@@ -2324,6 +2324,7 @@
     272839146,
     2267153164549887,
     2272123185064121,
+    2274796629671155,
     2297633095639260,
     2320830316557506,
     2330840438600727,
@@ -2725,6 +2726,63 @@
       },
       "published_on": "2026-12-02",
       "channel_url": "https://t.me/ngo_grants/4335"
+    },
+    {
+      "id": 2274796629671155,
+      "topic": "Гранти на ветеранів та родини військових, загиблих; для некомерційних організацій; сфери: Соціальна та гуманітарна сфера, Медицина; у Харківській області",
+      "reason": "no_candidate",
+      "engine_version": 17,
+      "checked_on": "2026-12-16",
+      "status": "published",
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "social",
+          "medical"
+        ],
+        "custom_sector": "",
+        "geo": "region",
+        "region": "kharkiv",
+        "detail": "Гранти на ветеранів та родини військових, загиблих",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      },
+      "quality_diagnostics": {
+        "prefilter": {
+          "examined": 3673,
+          "applicant_or_guard": 364,
+          "geography": 3036,
+          "sector": 159,
+          "expired_or_unknown_deadline": 87,
+          "empty_text": 8,
+          "semantic_topic": 7,
+          "not_yet_open": 3,
+          "applicant_evidence_missing": 9,
+          "before_deduplication": 0,
+          "duplicate_programmes": 0,
+          "after_prefilter": 0,
+          "universal_second_pass": {
+            "examined": 3673,
+            "applicant_or_guard": 364,
+            "geography": 3036,
+            "sector": 159,
+            "expired_or_unknown_deadline": 87,
+            "empty_text": 8,
+            "semantic_topic": 7,
+            "not_yet_open": 3,
+            "applicant_evidence_missing": 9,
+            "before_deduplication": 0,
+            "duplicate_programmes": 0,
+            "after_prefilter": 0
+          },
+          "universal_second_pass_candidates": 0
+        },
+        "ai_reviewed": 0,
+        "ai_selected": 0,
+        "final_results": 0
+      },
+      "published_on": "2026-12-16",
+      "channel_url": "https://t.me/ngo_grants/4665"
     }
   ],
   "v59_deliveries": {
