@@ -2,7 +2,25 @@
   "schema_version": 1,
   "last_update_id": 272838698,
   "users_days": {},
-  "queue": [],
+  "queue": [
+    {
+      "id": 272839158,
+      "topic": "Грантові та інші можливості; для некомерційних організацій; сфери: Медицина; в Україні",
+      "requested_at": "2026-12-17T15:17:54.493Z",
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "medical"
+        ],
+        "custom_sector": "",
+        "geo": "ukraine",
+        "region": "",
+        "detail": "",
+        "applicant_role": "either",
+        "funding_format": "grant_only"
+      }
+    }
+  ],
   "published": [
     {
       "id": 272838672,
@@ -2322,6 +2340,7 @@
     272839106,
     272839109,
     272839146,
+    272839158,
     2267153164549887,
     2272123185064121,
     2274796629671155,
@@ -5242,6 +5261,176 @@
             null
           ]
         }
+      }
+    },
+    "272839158": {
+      "fingerprint": "ce22f3586affe47a628b3e5029bbc53b56cc6e99587bfd01b13c22adc60af3de",
+      "documents": [
+        {
+          "tier": "conditional",
+          "path": "ai_catalogs/pdfs/ngo_grants_v59_order_272839158_conditional.pdf",
+          "caption": "📚 УМОВНІ МОЖЛИВОСТІ — ПОТРІБНА ПЕРЕВІРКА: медицина — Україна\n\n🤖 Добірку підготовлено з дописів @ngo_grants.\n📌 Запит: Грантові та інші можливості; для некомерційних організацій; сфери: Медицина; в Україні\n👥 Заявник: Некомерційна організація\n🌍 Географія: Україна\n📄 Можливостей: 3 (прямі: 0; умовні: 3).\n🔗 У PDF — посилання на оригінальні дописи.\n⚠️ Добірка створена за архівними дописами. Перевіряйте актуальні правила й дедлайни. Уточнюйте тип підтримки.\n\n🤖 Знайти гранти: https://t.me/ngogratsAI_bot?startapp=ngo_grants\n\n❤️ Якщо наші матеріали корисні для вас, підтримайте розвиток NGO Grants.\nhttps://donatello.to/NGO_Grants",
+          "status": "sending",
+          "message_id": null,
+          "started_at": "2026-12-17T15:31:25.241398+00:00"
+        }
+      ],
+      "metadata": {
+        "title": "медицина — Україна",
+        "query": "Грантові та інші можливості; для некомерційних організацій; сфери: Медицина; в Україні",
+        "facets": {
+          "audience": "nonprofit",
+          "sectors": [
+            "medical"
+          ],
+          "custom_sector": "",
+          "geo": "ukraine",
+          "region": "",
+          "detail": "",
+          "applicant_role": "either",
+          "funding_format": "grant_only"
+        },
+        "quality_diagnostics": {
+          "prefilter": {
+            "examined": 3689,
+            "applicant_or_guard": 2273,
+            "expired_or_unknown_deadline": 124,
+            "sector": 667,
+            "applicant_evidence_missing": 94,
+            "geography": 512,
+            "empty_text": 8,
+            "not_yet_open": 3,
+            "unverified_grant_funding": 3,
+            "before_deduplication": 5,
+            "duplicate_programmes": 0,
+            "after_prefilter": 5
+          },
+          "initial_candidates": 5,
+          "ai_reviewed": 5,
+          "ai_selected": 3,
+          "ai_rejected_count": 2,
+          "ai_rejected_audit": {
+            "338": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            },
+            "2712": {
+              "code": "not_selected_by_ai",
+              "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+              "second_pass": false
+            }
+          },
+          "post_review_valid": 3,
+          "discarded_after_review": 0,
+          "final_direct": 0,
+          "final_conditional": 3,
+          "support_types_direct": {},
+          "support_types_conditional": {
+            "grant": 3
+          }
+        },
+        "post_ids": [
+          4190,
+          3092,
+          2363
+        ],
+        "valid_until": "2027-01-16",
+        "pdf_sha256": {
+          "conditional": "9fea5fe71f9f4babfeaff546223f8f10c21544afbd6a86c441cabcbfe50d7ac5"
+        },
+        "deadlines_by_tier": {
+          "conditional": [
+            "2027-02-28",
+            "2027-02-18",
+            null
+          ]
+        }
+      }
+    }
+  },
+  "ai_review": {
+    "request_id": 272839158,
+    "title": "медицина — Україна",
+    "keywords": {
+      "version": 17,
+      "title": "медицина — Україна",
+      "subject": "медицина",
+      "activity": "медицина",
+      "applicant": "Некомерційна організація",
+      "requirements": [
+        "Тип заявника (обов’язково): Некомерційна організація",
+        "Сфери (будь-яка обрана): медицина",
+        "Географія (обов’язково): Україна"
+      ],
+      "topic_groups": [],
+      "topic_synonyms": [],
+      "semantic_terms": [],
+      "query_anchors": [],
+      "audience": "any",
+      "region_root": "",
+      "regional_focus": false,
+      "applicant_required": false,
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "medical"
+        ],
+        "custom_sector": "",
+        "geo": "ukraine",
+        "region": "",
+        "detail": "",
+        "applicant_role": "either",
+        "funding_format": "grant_only"
+      },
+      "clarification_questions": [],
+      "source_query": "",
+      "film_second_pass": false,
+      "universal_second_pass": false
+    },
+    "candidate_ids": [
+      338,
+      3092,
+      4190,
+      2363,
+      2712
+    ],
+    "offset": 5,
+    "selected_ids": [
+      4190,
+      3092,
+      2363
+    ],
+    "selected_levels": {
+      "4190": "direct",
+      "3092": "conditional",
+      "2363": "conditional"
+    },
+    "quality_prefilter": {
+      "examined": 3689,
+      "applicant_or_guard": 2273,
+      "expired_or_unknown_deadline": 124,
+      "sector": 667,
+      "applicant_evidence_missing": 94,
+      "geography": 512,
+      "empty_text": 8,
+      "not_yet_open": 3,
+      "unverified_grant_funding": 3,
+      "before_deduplication": 5,
+      "duplicate_programmes": 0,
+      "after_prefilter": 5
+    },
+    "ai_reviewed": 5,
+    "ai_rejected": {
+      "338": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
+      },
+      "2712": {
+        "code": "not_selected_by_ai",
+        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+        "second_pass": false
       }
     }
   }
