@@ -2,25 +2,7 @@
   "schema_version": 1,
   "last_update_id": 272838698,
   "users_days": {},
-  "queue": [
-    {
-      "id": 272839158,
-      "topic": "Грантові та інші можливості; для некомерційних організацій; сфери: Медицина; в Україні",
-      "requested_at": "2026-12-17T15:17:54.493Z",
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "medical"
-        ],
-        "custom_sector": "",
-        "geo": "ukraine",
-        "region": "",
-        "detail": "",
-        "applicant_role": "either",
-        "funding_format": "grant_only"
-      }
-    }
-  ],
+  "queue": [],
   "published": [
     {
       "id": 272838672,
@@ -2305,9 +2287,45 @@
         "applicant_role": "lead",
         "funding_format": "any"
       }
+    },
+    {
+      "id": 272839158,
+      "topic": "Грантові та інші можливості; для некомерційних організацій; сфери: Медицина; в Україні",
+      "title": "медицина — Україна",
+      "channel_url": "https://t.me/ngo_grants/4699",
+      "channel_urls": [
+        "https://t.me/ngo_grants/4699"
+      ],
+      "channel_tiers": [
+        "conditional"
+      ],
+      "pdf": "ai_catalogs/pdfs/ngo_grants_v59_order_272839158_conditional.pdf",
+      "pdfs": [
+        "ai_catalogs/pdfs/ngo_grants_v59_order_272839158_conditional.pdf"
+      ],
+      "post_ids": [
+        4190,
+        3092,
+        2363
+      ],
+      "published_on": "2026-12-17",
+      "valid_until": "2027-01-16",
+      "v59_document_count": 1,
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "medical"
+        ],
+        "custom_sector": "",
+        "geo": "ukraine",
+        "region": "",
+        "detail": "",
+        "applicant_role": "either",
+        "funding_format": "grant_only"
+      }
     }
   ],
-  "last_post_at": "2026-12-15T14:45:43.220486+00:00",
+  "last_post_at": "2026-12-17T15:31:20.388686+00:00",
   "bot_profile_version": 1,
   "gateway_seen_ids": [
     272838699,
@@ -5346,91 +5364,6 @@
             null
           ]
         }
-      }
-    }
-  },
-  "ai_review": {
-    "request_id": 272839158,
-    "title": "медицина — Україна",
-    "keywords": {
-      "version": 17,
-      "title": "медицина — Україна",
-      "subject": "медицина",
-      "activity": "медицина",
-      "applicant": "Некомерційна організація",
-      "requirements": [
-        "Тип заявника (обов’язково): Некомерційна організація",
-        "Сфери (будь-яка обрана): медицина",
-        "Географія (обов’язково): Україна"
-      ],
-      "topic_groups": [],
-      "topic_synonyms": [],
-      "semantic_terms": [],
-      "query_anchors": [],
-      "audience": "any",
-      "region_root": "",
-      "regional_focus": false,
-      "applicant_required": false,
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "medical"
-        ],
-        "custom_sector": "",
-        "geo": "ukraine",
-        "region": "",
-        "detail": "",
-        "applicant_role": "either",
-        "funding_format": "grant_only"
-      },
-      "clarification_questions": [],
-      "source_query": "",
-      "film_second_pass": false,
-      "universal_second_pass": false
-    },
-    "candidate_ids": [
-      338,
-      3092,
-      4190,
-      2363,
-      2712
-    ],
-    "offset": 5,
-    "selected_ids": [
-      4190,
-      3092,
-      2363
-    ],
-    "selected_levels": {
-      "4190": "direct",
-      "3092": "conditional",
-      "2363": "conditional"
-    },
-    "quality_prefilter": {
-      "examined": 3689,
-      "applicant_or_guard": 2273,
-      "expired_or_unknown_deadline": 124,
-      "sector": 667,
-      "applicant_evidence_missing": 94,
-      "geography": 512,
-      "empty_text": 8,
-      "not_yet_open": 3,
-      "unverified_grant_funding": 3,
-      "before_deduplication": 5,
-      "duplicate_programmes": 0,
-      "after_prefilter": 5
-    },
-    "ai_reviewed": 5,
-    "ai_rejected": {
-      "338": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "2712": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
       }
     }
   }
