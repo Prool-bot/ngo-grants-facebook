@@ -2362,6 +2362,7 @@
     2267153164549887,
     2272123185064121,
     2274796629671155,
+    2280353694603548,
     2297633095639260,
     2320830316557506,
     2330840438600727,
@@ -2820,6 +2821,82 @@
       },
       "published_on": "2026-12-16",
       "channel_url": "https://t.me/ngo_grants/4665"
+    },
+    {
+      "id": 2280353694603548,
+      "topic": "На розвиток туризму; для фізичних осіб; сфери: Освіта та наука, Відбудова та розвиток громад, Екологія, екоосвіта, туризм, благоустоій",
+      "reason": "none_verified",
+      "engine_version": 17,
+      "checked_on": "2026-12-22",
+      "status": "published",
+      "facets": {
+        "audience": "individual",
+        "sectors": [
+          "education",
+          "recovery",
+          "environment"
+        ],
+        "custom_sector": "екоосвіта, туризм, благоустоій",
+        "geo": "all",
+        "region": "",
+        "detail": "На розвиток туризму",
+        "applicant_role": "either",
+        "funding_format": "any"
+      },
+      "quality_diagnostics": {
+        "prefilter": {
+          "examined": 3752,
+          "applicant_or_guard": 1744,
+          "sector": 844,
+          "expired_or_unknown_deadline": 898,
+          "applicant_evidence_missing": 148,
+          "empty_text": 8,
+          "semantic_topic": 102,
+          "not_yet_open": 3,
+          "before_deduplication": 5,
+          "duplicate_programmes": 0,
+          "after_prefilter": 5
+        },
+        "initial_candidates": 5,
+        "ai_reviewed": 5,
+        "ai_selected": 0,
+        "ai_rejected_count": 5,
+        "ai_rejected_audit": {
+          "3871": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": false
+          },
+          "2337": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": false
+          },
+          "2537": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": false
+          },
+          "3653": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": false
+          },
+          "2019": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": false
+          }
+        },
+        "post_review_valid": 0,
+        "discarded_after_review": 0,
+        "final_direct": 0,
+        "final_conditional": 0,
+        "support_types_direct": {},
+        "support_types_conditional": {}
+      },
+      "published_on": "2026-12-22",
+      "channel_url": "https://t.me/ngo_grants/4764"
     }
   ],
   "v59_deliveries": {
