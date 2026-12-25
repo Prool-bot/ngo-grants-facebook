@@ -2,25 +2,7 @@
   "schema_version": 1,
   "last_update_id": 272838698,
   "users_days": {},
-  "queue": [
-    {
-      "id": 2491381778737624,
-      "topic": "Гранти для го щодо енергетичної незалежності; для некомерційних організацій; у Дніпропетровській області",
-      "requested_at": "2026-12-25T18:31:58.968Z",
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "all"
-        ],
-        "custom_sector": "",
-        "geo": "region",
-        "region": "dnipro",
-        "detail": "Гранти для го щодо енергетичної незалежності",
-        "applicant_role": "lead",
-        "funding_format": "any"
-      }
-    }
-  ],
+  "queue": [],
   "published": [
     {
       "id": 272838672,
@@ -2375,9 +2357,43 @@
         "applicant_role": "lead",
         "funding_format": "grant_only"
       }
+    },
+    {
+      "id": 2491381778737624,
+      "topic": "Гранти для го щодо енергетичної незалежності; для некомерційних організацій; у Дніпропетровській області",
+      "title": "Гранти для го щодо енергетичної незалежності — Дніпропетровська область",
+      "channel_url": "https://t.me/ngo_grants/4840",
+      "channel_urls": [
+        "https://t.me/ngo_grants/4840"
+      ],
+      "channel_tiers": [
+        "conditional"
+      ],
+      "pdf": "ai_catalogs/pdfs/ngo_grants_v59_order_2491381778737624_conditional.pdf",
+      "pdfs": [
+        "ai_catalogs/pdfs/ngo_grants_v59_order_2491381778737624_conditional.pdf"
+      ],
+      "post_ids": [
+        1636
+      ],
+      "published_on": "2026-12-25",
+      "valid_until": "2027-01-24",
+      "v59_document_count": 1,
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "all"
+        ],
+        "custom_sector": "",
+        "geo": "region",
+        "region": "dnipro",
+        "detail": "Гранти для го щодо енергетичної незалежності",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      }
     }
   ],
-  "last_post_at": "2026-12-25T09:15:42.817483+00:00",
+  "last_post_at": "2026-12-25T18:45:43.548523+00:00",
   "bot_profile_version": 1,
   "gateway_seen_ids": [
     272838699,
@@ -5600,109 +5616,6 @@
             null
           ]
         }
-      }
-    }
-  },
-  "ai_review": {
-    "request_id": 2491381778737624,
-    "title": "Гранти для го щодо енергетичної незалежності — Дніпропетровська область",
-    "keywords": {
-      "title": "Гранти для го щодо енергетичної незалежності — Дніпропетровська область",
-      "subject": "Гранти для го щодо енергетичної незалежності",
-      "source_query": "Гранти для го щодо енергетичної незалежності",
-      "activity": "Гранти для го щодо енергетичної незалежності",
-      "applicant": "Некомерційна організація",
-      "requirements": [
-        "статус громадської організації",
-        "Тип заявника (обов’язково): Некомерційна організація",
-        "Сфери (будь-яка обрана): усі сфери діяльності",
-        "Географія (обов’язково): Дніпропетровська область"
-      ],
-      "query_anchors": [
-        "щодо",
-        "енерг"
-      ],
-      "semantic_terms": [
-        "енерг",
-        "відно",
-        "альте",
-        "джере",
-        "безпе",
-        "renew",
-        "energ",
-        "effic"
-      ],
-      "topic_groups": [
-        [
-          "щодо",
-          "енерг"
-        ]
-      ],
-      "topic_synonyms": [
-        [
-          "енергетична незалежність",
-          "енергонезалежність"
-        ]
-      ],
-      "region_root": "",
-      "audience": "any",
-      "regional_focus": false,
-      "applicant_required": false,
-      "applicant_only": false,
-      "applicant_phrases": [],
-      "version": 17,
-      "facets": {
-        "audience": "nonprofit",
-        "sectors": [
-          "all"
-        ],
-        "custom_sector": "",
-        "geo": "region",
-        "region": "dnipro",
-        "detail": "Гранти для го щодо енергетичної незалежності",
-        "applicant_role": "lead",
-        "funding_format": "any"
-      },
-      "clarification_questions": [],
-      "film_second_pass": false,
-      "universal_second_pass": false
-    },
-    "candidate_ids": [
-      4093,
-      4771,
-      1636
-    ],
-    "offset": 3,
-    "selected_ids": [
-      1636
-    ],
-    "selected_levels": {
-      "1636": "direct"
-    },
-    "quality_prefilter": {
-      "examined": 3794,
-      "applicant_or_guard": 385,
-      "geography": 3119,
-      "expired_or_unknown_deadline": 252,
-      "empty_text": 8,
-      "semantic_topic": 15,
-      "not_yet_open": 3,
-      "applicant_evidence_missing": 9,
-      "before_deduplication": 3,
-      "duplicate_programmes": 0,
-      "after_prefilter": 3
-    },
-    "ai_reviewed": 3,
-    "ai_rejected": {
-      "4093": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "4771": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
       }
     }
   }
