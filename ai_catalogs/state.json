@@ -2,7 +2,25 @@
   "schema_version": 1,
   "last_update_id": 272838698,
   "users_days": {},
-  "queue": [],
+  "queue": [
+    {
+      "id": 2284083143083567,
+      "topic": "Грантові та інші можливості; для некомерційних організацій; сфери: Права людини; у Вінницькій області",
+      "requested_at": "2026-12-25T09:12:59.480Z",
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "rights"
+        ],
+        "custom_sector": "",
+        "geo": "region",
+        "region": "vinnytsia",
+        "detail": "",
+        "applicant_role": "lead",
+        "funding_format": "grant_only"
+      }
+    }
+  ],
   "published": [
     {
       "id": 272838672,
@@ -2363,6 +2381,7 @@
     2272123185064121,
     2274796629671155,
     2280353694603548,
+    2284083143083567,
     2297633095639260,
     2320830316557506,
     2330840438600727,
@@ -5398,6 +5417,139 @@
           ]
         }
       }
+    },
+    "2284083143083567": {
+      "fingerprint": "b782e1b772465e2bfb6bc8ca51a1181ff3e95d7b2ce7d8752b017a22a0a52327",
+      "documents": [
+        {
+          "tier": "direct",
+          "path": "ai_catalogs/pdfs/ngo_grants_v59_order_2284083143083567_direct.pdf",
+          "caption": "📚 ПРЯМІ МОЖЛИВОСТІ — ПЕРЕВІРТЕ УМОВИ: права людини — Вінницька область\n\n🤖 Добірку підготовлено з дописів @ngo_grants.\n📌 Запит: Грантові та інші можливості; для некомерційних організацій; сфери: Права людини; у Вінницькій області\n👥 Заявник: Некомерційна організація\n🌍 Географія: Вінницька область\n📄 Можливостей: 1 (прямі: 1; умовні: 0).\n🔗 У PDF — посилання на оригінальні дописи.\n⚠️ Добірка створена за архівними дописами. Перевіряйте актуальні правила й дедлайни. Уточнюйте тип підтримки.\n\n🤖 Знайти гранти: https://t.me/ngogratsAI_bot?startapp=ngo_grants\n\n❤️ Якщо наші матеріали корисні для вас, підтримайте розвиток NGO Grants.\nhttps://donatello.to/NGO_Grants",
+          "status": "sending",
+          "message_id": null,
+          "started_at": "2026-12-25T09:15:45.739439+00:00"
+        }
+      ],
+      "metadata": {
+        "title": "права людини — Вінницька область",
+        "query": "Грантові та інші можливості; для некомерційних організацій; сфери: Права людини; у Вінницькій області",
+        "facets": {
+          "audience": "nonprofit",
+          "sectors": [
+            "rights"
+          ],
+          "custom_sector": "",
+          "geo": "region",
+          "region": "vinnytsia",
+          "detail": "",
+          "applicant_role": "lead",
+          "funding_format": "grant_only"
+        },
+        "quality_diagnostics": {
+          "prefilter": {
+            "examined": 3790,
+            "applicant_or_guard": 573,
+            "geography": 3161,
+            "empty_text": 8,
+            "sector": 17,
+            "expired_or_unknown_deadline": 18,
+            "not_yet_open": 3,
+            "applicant_evidence_missing": 9,
+            "before_deduplication": 1,
+            "duplicate_programmes": 0,
+            "after_prefilter": 1
+          },
+          "initial_candidates": 1,
+          "ai_reviewed": 1,
+          "ai_selected": 1,
+          "ai_rejected_count": 0,
+          "ai_rejected_audit": {},
+          "post_review_valid": 1,
+          "discarded_after_review": 0,
+          "final_direct": 1,
+          "final_conditional": 0,
+          "support_types_direct": {
+            "grant": 1
+          },
+          "support_types_conditional": {}
+        },
+        "post_ids": [
+          2712
+        ],
+        "valid_until": "2027-01-24",
+        "pdf_sha256": {
+          "direct": "40bb4883886e2ce5b1c11a0338a2af468130c27bac41c4c5b7ab48d469cfd975"
+        },
+        "deadlines_by_tier": {
+          "direct": [
+            null
+          ]
+        }
+      }
     }
+  },
+  "ai_review": {
+    "request_id": 2284083143083567,
+    "title": "права людини — Вінницька область",
+    "keywords": {
+      "version": 17,
+      "title": "права людини — Вінницька область",
+      "subject": "права людини",
+      "activity": "права людини",
+      "applicant": "Некомерційна організація",
+      "requirements": [
+        "Тип заявника (обов’язково): Некомерційна організація",
+        "Сфери (будь-яка обрана): права людини",
+        "Географія (обов’язково): Вінницька область"
+      ],
+      "topic_groups": [],
+      "topic_synonyms": [],
+      "semantic_terms": [],
+      "query_anchors": [],
+      "audience": "any",
+      "region_root": "",
+      "regional_focus": false,
+      "applicant_required": false,
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "rights"
+        ],
+        "custom_sector": "",
+        "geo": "region",
+        "region": "vinnytsia",
+        "detail": "",
+        "applicant_role": "lead",
+        "funding_format": "grant_only"
+      },
+      "clarification_questions": [],
+      "source_query": "",
+      "film_second_pass": false,
+      "universal_second_pass": false
+    },
+    "candidate_ids": [
+      2712
+    ],
+    "offset": 1,
+    "selected_ids": [
+      2712
+    ],
+    "selected_levels": {
+      "2712": "direct"
+    },
+    "quality_prefilter": {
+      "examined": 3790,
+      "applicant_or_guard": 573,
+      "geography": 3161,
+      "empty_text": 8,
+      "sector": 17,
+      "expired_or_unknown_deadline": 18,
+      "not_yet_open": 3,
+      "applicant_evidence_missing": 9,
+      "before_deduplication": 1,
+      "duplicate_programmes": 0,
+      "after_prefilter": 1
+    },
+    "ai_reviewed": 1
   }
 }
