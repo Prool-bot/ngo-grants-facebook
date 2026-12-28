@@ -2,25 +2,7 @@
   "schema_version": 1,
   "last_update_id": 272838698,
   "users_days": {},
-  "queue": [
-    {
-      "id": 2305598828121204,
-      "topic": "Організаційна спроможність, екстрене реагування; для усіх заявників; в Україні",
-      "requested_at": "2026-12-28T16:30:44.016Z",
-      "facets": {
-        "audience": "all",
-        "sectors": [
-          "all"
-        ],
-        "custom_sector": "",
-        "geo": "ukraine",
-        "region": "",
-        "detail": "Організаційна спроможність, екстрене реагування",
-        "applicant_role": "lead",
-        "funding_format": "any"
-      }
-    }
-  ],
+  "queue": [],
   "published": [
     {
       "id": 272838672,
@@ -2409,9 +2391,49 @@
         "applicant_role": "lead",
         "funding_format": "any"
       }
+    },
+    {
+      "id": 2305598828121204,
+      "topic": "Організаційна спроможність, екстрене реагування; для усіх заявників; в Україні",
+      "title": "Організаційна спроможність, екстрене реагування — Україна",
+      "channel_url": "https://t.me/ngo_grants/4886",
+      "channel_urls": [
+        "https://t.me/ngo_grants/4886",
+        "https://t.me/ngo_grants/4887"
+      ],
+      "channel_tiers": [
+        "direct",
+        "conditional"
+      ],
+      "pdf": "ai_catalogs/pdfs/ngo_grants_v59_order_2305598828121204_direct.pdf",
+      "pdfs": [
+        "ai_catalogs/pdfs/ngo_grants_v59_order_2305598828121204_direct.pdf",
+        "ai_catalogs/pdfs/ngo_grants_v59_order_2305598828121204_conditional.pdf"
+      ],
+      "post_ids": [
+        3,
+        2507,
+        1636,
+        338
+      ],
+      "published_on": "2026-12-28",
+      "valid_until": "2027-01-27",
+      "v59_document_count": 2,
+      "facets": {
+        "audience": "all",
+        "sectors": [
+          "all"
+        ],
+        "custom_sector": "",
+        "geo": "ukraine",
+        "region": "",
+        "detail": "Організаційна спроможність, екстрене реагування",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      }
     }
   ],
-  "last_post_at": "2026-12-25T18:45:43.548523+00:00",
+  "last_post_at": "2026-12-28T16:30:55.477612+00:00",
   "bot_profile_version": 1,
   "gateway_seen_ids": [
     272838699,
@@ -5899,187 +5921,6 @@
         }
       },
       "navigation_status": "linked"
-    }
-  },
-  "ai_review": {
-    "request_id": 2305598828121204,
-    "title": "Організаційна спроможність, екстрене реагування — Україна",
-    "keywords": {
-      "title": "Організаційна спроможність, екстрене реагування — Україна",
-      "subject": "Організаційна спроможність, екстрене реагування",
-      "source_query": "Організаційна спроможність, екстрене реагування",
-      "activity": "Організаційна спроможність, екстрене реагування",
-      "applicant": "Усі категорії заявників",
-      "requirements": [
-        "розвиток організаційної спроможності",
-        "заходи екстреного реагування",
-        "Тип заявника (обов’язково): Усі категорії заявників",
-        "Сфери (будь-яка обрана): усі сфери діяльності",
-        "Географія (обов’язково): Україна"
-      ],
-      "query_anchors": [
-        "спром",
-        "екстр",
-        "реагу"
-      ],
-      "semantic_terms": [
-        "insti",
-        "capac",
-        "organ",
-        "emerg",
-        "respo",
-        "crisi",
-        "manag",
-        "disas",
-        "opera",
-        "effic"
-      ],
-      "topic_groups": [
-        [
-          "спром"
-        ],
-        [
-          "екстр",
-          "реагу"
-        ]
-      ],
-      "topic_synonyms": [
-        [
-          "організаційна спроможність",
-          "institutional capacity building"
-        ],
-        [
-          "екстрене реагування",
-          "emergency response"
-        ]
-      ],
-      "region_root": "",
-      "audience": "any",
-      "regional_focus": false,
-      "applicant_required": false,
-      "applicant_only": false,
-      "applicant_phrases": [],
-      "version": 17,
-      "facets": {
-        "audience": "all",
-        "sectors": [
-          "all"
-        ],
-        "custom_sector": "",
-        "geo": "ukraine",
-        "region": "",
-        "detail": "Організаційна спроможність, екстрене реагування",
-        "applicant_role": "lead",
-        "funding_format": "any"
-      },
-      "clarification_questions": [],
-      "film_second_pass": false,
-      "universal_second_pass": false
-    },
-    "candidate_ids": [
-      2507,
-      2735,
-      4879,
-      1636,
-      679,
-      3862,
-      4093,
-      4105,
-      3286,
-      3415,
-      3393,
-      3113,
-      4597,
-      3,
-      338,
-      4605
-    ],
-    "offset": 16,
-    "selected_ids": [
-      1636,
-      2507,
-      3,
-      338
-    ],
-    "selected_levels": {
-      "1636": "direct",
-      "2507": "direct",
-      "3": "direct",
-      "338": "conditional"
-    },
-    "quality_prefilter": {
-      "examined": 3848,
-      "expired_or_unknown_deadline": 2945,
-      "semantic_topic": 352,
-      "geography": 524,
-      "empty_text": 8,
-      "not_yet_open": 3,
-      "before_deduplication": 16,
-      "duplicate_programmes": 0,
-      "after_prefilter": 16
-    },
-    "ai_reviewed": 16,
-    "ai_rejected": {
-      "2735": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "4879": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "679": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "3862": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "4093": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "4105": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "3286": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "3415": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "3393": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "3113": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "4597": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      },
-      "4605": {
-        "code": "not_selected_by_ai",
-        "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
-        "second_pass": false
-      }
     }
   }
 }
