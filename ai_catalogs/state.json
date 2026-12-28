@@ -5897,7 +5897,8 @@
             "2026-12-31"
           ]
         }
-      }
+      },
+      "navigation_status": "linked"
     }
   },
   "ai_review": {
