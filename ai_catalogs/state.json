@@ -2449,6 +2449,7 @@
     2491381778737624,
     2497259707351563,
     2504323132886705,
+    2517456695183971,
     2524199553564298
   ],
   "no_results": [
@@ -2923,6 +2924,119 @@
       },
       "published_on": "2026-12-22",
       "channel_url": "https://t.me/ngo_grants/4764"
+    },
+    {
+      "id": 2517456695183971,
+      "topic": "Гранти на підтримку сил оборони України; для некомерційних організацій; міжнародні",
+      "reason": "none_verified",
+      "engine_version": 17,
+      "checked_on": "2026-12-28",
+      "status": "published",
+      "facets": {
+        "audience": "nonprofit",
+        "sectors": [
+          "all"
+        ],
+        "custom_sector": "",
+        "geo": "international",
+        "region": "",
+        "detail": "Гранти на підтримку сил оборони України",
+        "applicant_role": "lead",
+        "funding_format": "any"
+      },
+      "quality_diagnostics": {
+        "prefilter": {
+          "examined": 3848,
+          "geography": 1476,
+          "expired_or_unknown_deadline": 483,
+          "applicant_or_guard": 1789,
+          "semantic_topic": 36,
+          "applicant_evidence_missing": 53,
+          "empty_text": 8,
+          "not_yet_open": 3,
+          "before_deduplication": 0,
+          "duplicate_programmes": 0,
+          "after_prefilter": 0,
+          "universal_second_pass": {
+            "examined": 3848,
+            "geography": 1476,
+            "expired_or_unknown_deadline": 483,
+            "applicant_or_guard": 1789,
+            "semantic_topic": 26,
+            "applicant_evidence_missing": 53,
+            "empty_text": 8,
+            "not_yet_open": 3,
+            "before_deduplication": 10,
+            "duplicate_programmes": 0,
+            "after_prefilter": 10
+          },
+          "universal_second_pass_candidates": 10
+        },
+        "initial_candidates": 10,
+        "ai_reviewed": 10,
+        "ai_selected": 0,
+        "ai_rejected_count": 10,
+        "ai_rejected_audit": {
+          "3179": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": true
+          },
+          "3446": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": true
+          },
+          "3448": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": true
+          },
+          "3415": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": true
+          },
+          "3113": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": true
+          },
+          "338": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": true
+          },
+          "4757": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": true
+          },
+          "3466": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": true
+          },
+          "4205": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": true
+          },
+          "4879": {
+            "code": "not_selected_by_ai",
+            "reason": "Модель не включила ID до direct/conditional; конкретної причини у відповіді немає.",
+            "second_pass": true
+          }
+        },
+        "post_review_valid": 0,
+        "discarded_after_review": 0,
+        "final_direct": 0,
+        "final_conditional": 0,
+        "support_types_direct": {},
+        "support_types_conditional": {}
+      },
+      "published_on": "2026-12-28",
+      "channel_url": "https://t.me/ngo_grants/4884"
     }
   ],
   "v59_deliveries": {
